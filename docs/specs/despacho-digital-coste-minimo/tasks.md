@@ -200,4 +200,4 @@ Responsabilidades: desarrollador implementa y prueba; abogada valida contenido, 
 - [ ] Completar publicación frontend y validar carga S3 de extremo a extremo con datos autorizados.
 - [ ] Validar reserva real de extremo a extremo con datos autorizados y comprobación administrativa; no crear datos ficticios en producción.
 
-Estado: implementación local, publicación pendiente. Evidencia y límites: [public-site-refresh](../../operations/public-site-refresh.md).
+Estado: API e infraestructura publicadas; frontend y QR BNB pendientes de publicación. Evidencia y límites: [public-site-refresh](../../operations/public-site-refresh.md).

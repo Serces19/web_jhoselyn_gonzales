@@ -4,7 +4,7 @@ Proyecto del despacho de la Abg. Jhoselyn Gonzales en Cochabamba, Bolivia. React
 
 **Toda la documentación del proyecto está en [docs/](docs/README.md).** E0 publicado y [E1 publicado en modo de sólo lectura](docs/operations/e1-progress.md): [CRM](https://main.d2caobufsyec5z.amplifyapp.com/admin/despacho/). Controles locales sin GitHub Actions; aviso mensual USD 20, suscripción y recepción de prueba confirmadas. MFA OPTIONAL por decisión del usuario; cuenta actual con TOTP confirmado. Altas/cambios E1 bloqueados hasta acordar piloto y conservación profesional; no se migraron leads ni cargaron expedientes reales.
 
-Cambios de UI y agenda del 22/10/2026 preparados localmente, pendientes de despliegue: [alcance y validación](docs/operations/public-site-refresh.md).
+Cambios del 22/10/2026: API y adjuntos desplegados; error de preflight 401 corregido. Frontend y QR BNB preparados para publicación: [alcance y validación](docs/operations/public-site-refresh.md).
 
 ## Mapa
 

@@ -24,7 +24,7 @@ No hay fecha final comprometida. Umbral mensual de aviso de infraestructura apro
 
 ## Ajustes solicitados al sitio · 2026-10-22
 
-Acceso administrativo: enlace «Acceso privado» en cabecera de escritorio/móvil hacia `/login`, con instrucciones de cuenta y autenticador. Verificar navegación sin introducir credenciales ni cambiar MFA; publicación por el flujo habitual de Amplify.
+Acceso administrativo: enlace «Acceso privado» en cabecera de escritorio/móvil hacia `/login`, con instrucciones de cuenta y autenticador. Publicado en Amplify job 27 SUCCEED; navegación hasta el formulario comprobada en producción sin introducir credenciales ni cambiar MFA.
 
 Entrega local de contenido, identidad Abg., perfil profesional/docente, servicios, contacto, pagos y Programa Pro Bono. Se retiran estadísticas/reseñas sin fuente verificable y CTAs del contenido Sobre mí. Navegación fija compartida, menú móvil y Preguntas Frecuentes oculta. Agenda con motivo obligatorio, días laborables, errores visibles, reintentos idempotentes y carga privada de documentos; descarga administrativa disponible.
 

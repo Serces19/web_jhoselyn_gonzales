@@ -32,7 +32,7 @@ El usuario autorizó explícitamente publicar los 26 recursos E1 y el CRM en só
 
 ## Sitio público y agenda · 2026-10-22
 
-La cabecera pública incluye «Acceso privado» con candado hacia `/login`, visible en escritorio y menú móvil. La pantalla explica el ingreso con cuenta autorizada y el código del autenticador configurado. Se conserva Cognito/Admins y la política MFA existente; no se habilita registro público ni se cambia la autenticación por añadir este enlace.
+La cabecera pública incluye «Acceso privado» con candado hacia `/login`, visible en escritorio y menú móvil. La pantalla explica el ingreso con cuenta autorizada y el código del autenticador configurado. Se conserva Cognito/Admins y la política MFA existente; no se habilita registro público ni se cambia la autenticación por añadir este enlace. Publicado en Amplify job 27 SUCCEED (`c27c202`), comprobado en producción hasta el formulario sin introducir credenciales.
 
 Contenido, navegación, pagos, Programa Pro Bono y flujo de reserva actualizados según solicitud del titular. La implementación y los límites de despliegue se describen en [public-site-refresh](operations/public-site-refresh.md). `SiteHeader` mantiene un menú fijo común con navegación móvil. FAQ conserva el nombre «Preguntas Frecuentes» en su fuente, sin enlaces públicos y con redirección de sus URLs al inicio.
 

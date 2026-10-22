@@ -32,6 +32,8 @@ El usuario autorizó explícitamente publicar los 26 recursos E1 y el CRM en só
 
 ## Sitio público y agenda · 2026-10-22
 
+La cabecera pública incluye «Acceso privado» con candado hacia `/login`, visible en escritorio y menú móvil. La pantalla explica el ingreso con cuenta autorizada y el código del autenticador configurado. Se conserva Cognito/Admins y la política MFA existente; no se habilita registro público ni se cambia la autenticación por añadir este enlace.
+
 Contenido, navegación, pagos, Programa Pro Bono y flujo de reserva actualizados según solicitud del titular. La implementación y los límites de despliegue se describen en [public-site-refresh](operations/public-site-refresh.md). `SiteHeader` mantiene un menú fijo común con navegación móvil. FAQ conserva el nombre «Preguntas Frecuentes» en su fuente, sin enlaces públicos y con redirección de sus URLs al inicio.
 
 Las reservas requieren motivo, excluyen fines de semana en UI y API y admiten documentos opcionales privados. `booking_documents.py` + `booking_documents.tf` desplegados; sólo se almacena el manifiesto en DynamoDB. Se corrigió el preflight 401 capturado por ANY/JWT mediante rutas OPTIONS públicas y administrativas sin autenticación, conservando GET/escrituras privadas protegidos. Comprobado en AWS: disponibilidad 200, preflights 204 y GET privado sin token 401. Bucket privado cifrado y permisos GetObject/PutObject de Lambda verificados. No se crearon citas ficticias ni se cargaron expedientes. QR BNB y frontend publicados mediante GitHub/Amplify: job 26 SUCCEED, commit 7b4f7ec. Página de pagos verificada en navegador productivo. Datos concretos de cuentas y enlace de tarjeta siguen pendientes.

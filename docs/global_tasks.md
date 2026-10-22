@@ -24,6 +24,8 @@ No hay fecha final comprometida. Umbral mensual de aviso de infraestructura apro
 
 ## Ajustes solicitados al sitio · 2026-10-22
 
+Acceso administrativo: enlace «Acceso privado» en cabecera de escritorio/móvil hacia `/login`, con instrucciones de cuenta y autenticador. Verificar navegación sin introducir credenciales ni cambiar MFA; publicación por el flujo habitual de Amplify.
+
 Entrega local de contenido, identidad Abg., perfil profesional/docente, servicios, contacto, pagos y Programa Pro Bono. Se retiran estadísticas/reseñas sin fuente verificable y CTAs del contenido Sobre mí. Navegación fija compartida, menú móvil y Preguntas Frecuentes oculta. Agenda con motivo obligatorio, días laborables, errores visibles, reintentos idempotentes y carga privada de documentos; descarga administrativa disponible.
 
 El detalle de implementación, validación y pendientes del release está en [public-site-refresh](operations/public-site-refresh.md). API/almacenamiento desplegados y error de preflight 401 corregido; QR BNB y frontend publicados en Amplify (job 26 SUCCEED). Próximas acciones: confirmar datos de cuentas/enlaces de pago y validar reserva/carga con datos autorizados. No se cierra E2 por esta carga acotada de documentos de consulta.

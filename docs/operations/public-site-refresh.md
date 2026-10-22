@@ -4,6 +4,8 @@ Implementación solicitada durante la validación del proyecto. El 22/10/2026 se
 
 ## Contenido y diseño
 
+Acceso de la abogada: la cabecera común ofrece «Acceso privado» con candado hacia `/login`, también en el menú móvil. La pantalla explica el correo/contraseña de cuenta autorizada, el código del autenticador configurado y el contacto con el responsable técnico para altas/recuperación. El enlace no cambia Cognito, Admins, MFA ni la protección de rutas. Navegación verificada localmente hasta el formulario sin introducir credenciales. Se amplía el breakpoint del menú a 1150 px y se corrige la prioridad CSS para evitar solapamiento en tablet.
+
 - Abg. reemplaza Dra. en interfaz y mensajes preparados del panel. Sobre mí contiene la formación/experiencia proporcionada; home destaca docencia en áreas sociales/jurídicas y tutoría en pregrado/posgrado, sin CTA dentro de esas secciones.
 - Servicios: protección y bienestar conforme Leyes Nro. 548, 070 y 223; solución de conflictos incluye los acuerdos educativos neurodivergentes, reguladores de divorcio y transaccionales solicitados.
 - Se retiran frase de tendencias, conflictos de vecindad, gráficos de divorcios, casos exitosos y reseñas escritas en código sin registros verificables.

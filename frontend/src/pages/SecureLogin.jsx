@@ -76,6 +76,7 @@ export default function SecureLogin() {
       <img src="/logo.jpg" alt="Despacho Jhoselyn Gonzales" style={{ height: '70px' }}/>
       <h1 style={{ color: 'var(--color-primary-dark)', fontSize: '1.7rem', margin: '1.5rem 0 .5rem' }}>Acceso al despacho</h1>
       <p style={{ color: '#64748b', marginBottom: '1.5rem' }}><ShieldCheck size={16}/> Cuenta administrativa autorizada</p>
+      {stage === 'password' && <p style={{ color: '#475569', fontSize: '.9rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>Ingresa con el correo y la contraseña de tu cuenta del despacho. Si tienes configurado el autenticador, el siguiente paso te pedirá su código de seis dígitos. Este acceso está reservado a la abogada y al personal autorizado.</p>}
       {stage === 'setup' && <div><p>Añade esta clave a tu aplicación autenticadora y escribe el código de seis dígitos.</p><code style={{ overflowWrap: 'anywhere', display: 'block', padding: '1rem', background: '#f8fafc' }}>{secret}</code><p>Guarda tu acceso al autenticador en un lugar seguro. Para recuperar el acceso, contacta al responsable técnico del despacho.</p></div>}
       <form onSubmit={submit} style={{ display: 'grid', gap: '1rem' }}>
         {stage === 'password' && <label>Correo<input className="form-control" type="email" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} required/></label>}
@@ -84,6 +85,7 @@ export default function SecureLogin() {
         {error && <p role="alert" style={{ color: '#b91c1c' }}>{error}</p>}
         <button className="btn-primary" disabled={busy} type="submit">{busy?'Verificando…':'Continuar'}</button>
       </form>
+      <p style={{ color: '#64748b', fontSize: '.82rem', lineHeight: 1.6, marginTop: '1.5rem' }}>Si necesitas habilitar una cuenta o recuperar el acceso, contacta al responsable técnico del despacho.</p>
     </section>
   </main>;
 }

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { LockKeyhole, Menu, X } from 'lucide-react';
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -12,6 +12,7 @@ export default function SiteHeader() {
       <nav id="site-navigation" aria-label="Navegación principal" className={`nav-links site-navigation ${open ? 'is-open' : ''}`}>
         {links.map(([href, label]) => href.includes('#') ? <a key={href} href={href} className="nav-link" onClick={() => setOpen(false)}>{label}</a> : <NavLink key={href} to={href} className="nav-link" onClick={() => setOpen(false)}>{label}</NavLink>)}
         <NavLink to="/booking" className="btn-primary" onClick={() => setOpen(false)}>Agendar cita</NavLink>
+        <NavLink to="/login" className="staff-access" onClick={() => setOpen(false)}><LockKeyhole size={16} aria-hidden="true" /> Acceso privado</NavLink>
       </nav>
     </div>
   </header>;

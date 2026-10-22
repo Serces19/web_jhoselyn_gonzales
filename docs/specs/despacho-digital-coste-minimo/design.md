@@ -229,3 +229,13 @@ Objetivos técnicos propuestos: p95 lectura admin ≤1.5 s y escritura ≤2 s en
 ## 11. Criterios para reconsiderar arquitectura
 
 Evaluar PostgreSQL cuando necesidades reales de relaciones/reportes ad hoc hagan más costoso mantener agregados que una BD relacional; comparar gasto total y horas de desarrollo. Evaluar índice de texto/vector cuando biblioteca por metadata no cumpla búsquedas reales. Evaluar worker distinto si límites medidos impiden completar archivos frecuentes. Registrar problema, benchmark, alternativa y costo antes de cambiar; cantidad arbitraria de documentos no decide por sí sola.
+
+## ADR LC-17 — Documentos previos a consulta pública · 2026-10-22
+
+Alcance acotado aprobado por solicitud del titular: `POST /api/appointments` acepta `documents` (máximo 3, nombre, MIME y tamaño), valida antes de reservar y almacena manifiesto en la cita y recibo idempotente. Al responder genera formularios S3 POST firmados por 300 s, restringidos a clave UUID bajo `appointments/<id>/`, MIME y tamaño exactos. El reintento de la misma operación devuelve la cita original y renueva formularios. La carga ocurre después del commit; la UI distingue reserva registrada y fallo de adjuntos.
+
+Bucket separado mediante Terraform, bloqueo de acceso público, SSE-S3, TLS obligatorio, CORS limitado a orígenes configurados, rol Lambda limitado a GetObject/PutObject en ese prefijo. No comparte bucket de state. `GET /api/admin/appointments/{id}/documents` exige Admins, verifica existencia, tamaño, MIME y firma de formato antes de emitir descargas de 300 s como attachment/octet-stream. No hay ruta pública de lectura ni asociación de claves arbitrarias del cliente. No se procesa/OCR ni indexa contenido. No implementa el repositorio E2 ni certifica ausencia de malware: descarga manual de adjuntos, sin vista inline. No hay eliminación automática definida; conservación debe acordarse con el despacho, como el resto de solicitudes.
+
+La firma S3 POST usa condiciones de campo y tamaño descritas por [AWS](https://docs.aws.amazon.com/boto3/latest/reference/services/s3/client/generate_presigned_post.html). Desplegar almacenamiento/API antes del frontend. Desarrollo usa proxy Vite `/api` al endpoint configurado para la agenda; producción usa el endpoint directo y CORS limitado.
+
+Corrección productiva del 22/10/2026: OPTIONS requiere rutas explícitas sin JWT para `/api/{proxy+}` y `/api/admin/{proxy+}`. El fallback ANY autenticado rechazaba los preflights con 401 antes de invocar Lambda. Sólo se exceptúa OPTIONS; GET/escrituras privadas siguen protegidos. Verificación real: preflights 204 y GET privado sin token 401. [Diagnóstico y publicación](../../operations/public-site-refresh.md).

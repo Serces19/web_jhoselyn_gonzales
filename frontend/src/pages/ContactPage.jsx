@@ -1,10 +1,9 @@
+import SiteHeader from '../components/SiteHeader';
 import React, { useState } from 'react';
 import PrivacyHint from '../components/PrivacyHint';
-import { useNavigate } from 'react-router-dom';
 import { MapPin, Phone, Mail, MessageCircle, Globe, AtSign, Send } from 'lucide-react';
 
 export default function ContactPage() {
-  const navigate = useNavigate();
   const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '' });
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
@@ -16,7 +15,7 @@ export default function ContactPage() {
     setSending(true);
     // Send to WhatsApp with pre-filled message as fallback (no email configured yet)
     const msg = encodeURIComponent(
-      `Consulta desde web\n\n👤 Nombre: ${form.name}\n📧 Correo: ${form.email}\n📱 Teléfono: ${form.phone}\n📋 Asunto: ${form.subject}\n\n${form.message}`
+      `Consulta desde web\n\n👤 Nombre: ${form.name}\n📧 Correo: ${form.email}\n📱 Celular: ${form.phone}\n📋 Asunto: ${form.subject}\n\n${form.message}`
     );
     const opened = window.open(`${whatsappBase}?text=${msg}`, '_blank');
     setSending(false);
@@ -25,9 +24,9 @@ export default function ContactPage() {
   };
 
   const contacts = [
-    { icon: <Phone size={20} />, label: 'Teléfono / WhatsApp', value: '+591 69512921', href: whatsappBase },
-    { icon: <Mail size={20} />, label: 'Correo Electrónico', value: 'scope.estudio@gmail.com', href: 'mailto:scope.estudio@gmail.com' },
-    { icon: <MapPin size={20} />, label: 'Oficina', value: 'Heroínas y Oquendo, Cochabamba, Bolivia', href: 'https://maps.google.com/?q=Heroinas+y+Oquendo+Cochabamba+Bolivia' },
+    { icon: <Phone size={20} />, label: 'Celular / WhatsApp', value: '+591 69512921', href: whatsappBase },
+    { icon: <Mail size={20} />, label: 'Correo Electrónico', value: 'jhoselyn.gonzales.legal@gmail.com', href: 'mailto:jhoselyn.gonzales.legal@gmail.com' },
+    { icon: <MapPin size={20} />, label: 'Oficina', value: 'calle Pasteur esq. Av. Heroínas, Nro. 0117 (puerta de madera, al lado de Edif. Andrade), Of. Nro. 2', href: 'https://maps.google.com/?q=Calle+Pasteur+Av+Heroinas+0117+Cochabamba+Bolivia' },
   ];
 
   const socials = [
@@ -41,21 +40,7 @@ export default function ContactPage() {
   return (
     <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-background)', fontFamily: 'var(--font-sans)' }}>
       {/* Header */}
-      <header style={{ position: 'fixed', top: 0, left: 0, right: 0, backgroundColor: 'rgba(250,249,246,0.95)', backdropFilter: 'blur(10px)', zIndex: 100, padding: '1rem 0', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
-        <div className="container nav">
-          <div style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>
-            <img src="/logo.jpg" alt="Logo" style={{ height: '70px', width: 'auto', objectFit: 'contain' }} />
-          </div>
-          <nav className="nav-links">
-            <a href="/sobre-mi" className="nav-link">Sobre Mí</a>
-            <a href="/#servicios" className="nav-link">Servicios</a>
-            <a href="/faq" className="nav-link">FAQ</a>
-            <a href="/pagos" className="nav-link">Pagos</a>
-            <a href="/contacto" className="nav-link" style={{ color: 'var(--color-primary-dark)', fontWeight: '700' }}>Contacto</a>
-            <button onClick={() => navigate('/booking')} className="btn-primary" style={{ padding: '0.5rem 1rem' }}>Agendar Cita</button>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main style={{ paddingTop: '8rem', paddingBottom: '5rem' }}>
         <div className="container" style={{ maxWidth: '1100px' }}>
@@ -69,7 +54,7 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: '4rem', alignItems: 'start' }}>
+          <div className="contact-columns">
             {/* Left column */}
             <div>
               {/* Contact info */}
@@ -112,7 +97,7 @@ export default function ContactPage() {
               <div style={{ borderRadius: '16px', overflow: 'hidden', border: '1px solid #e2e8f0' }}>
                 <iframe
                   title="Ubicación"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3800.2!2d-66.1561!3d-17.3895!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93e371e1e1e1e1e1%3A0x0!2sHero%C3%ADnas+y+Oquendo%2C+Cochabamba!5e0!3m2!1ses!2sbo!4v1"
+                  src="https://maps.google.com/maps?q=Calle+Pasteur+Av+Heroinas+0117+Cochabamba+Bolivia&output=embed"
                   width="100%"
                   height="220"
                   style={{ border: 0, display: 'block' }}
@@ -146,7 +131,7 @@ export default function ContactPage() {
                           onBlur={e => e.target.style.borderColor = '#e2e8f0'} />
                       </div>
                       <div>
-                        <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: 'var(--color-primary-dark)', marginBottom: '0.4rem' }}>Teléfono</label>
+                        <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: 'var(--color-primary-dark)', marginBottom: '0.4rem' }}>Celular</label>
                         <input value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} placeholder="+591 XXXXXXXX" style={{ width: '100%', padding: '0.8rem', borderRadius: '8px', border: '1.5px solid #e2e8f0', fontFamily: 'var(--font-sans)', fontSize: '0.95rem', outline: 'none', boxSizing: 'border-box' }}
                           onFocus={e => e.target.style.borderColor = 'var(--color-primary)'}
                           onBlur={e => e.target.style.borderColor = '#e2e8f0'} />

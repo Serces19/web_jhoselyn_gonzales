@@ -1,3 +1,4 @@
+import BookingDocuments from '../components/BookingDocuments';
 import { adminFetch as fetch, clearApiState } from '../api/client';
 import { currentSession, signOut } from '../api/auth';
 import React, { useState, useEffect } from 'react';
@@ -147,11 +148,11 @@ export default function AdminDashboard() {
   const notifyWhatsApp = (appt) => {
     try {
         const dateFormatted = format(parseISO(appt.date), "d 'de' MMMM", { locale: es });
-        const msg = `Hola ${appt.name}, soy la Dra. Jhoselyn Gonzales. Confirmo tu cita para el día ${dateFormatted} a las ${appt.time}. ¡Nos vemos!`;
+        const msg = `Hola ${appt.name}, soy la Abg. Jhoselyn Gonzales. Confirmo tu cita para el día ${dateFormatted} a las ${appt.time}. ¡Nos vemos!`;
         const url = `https://wa.me/${appt.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(msg)}`;
         window.open(url, '_blank');
     } catch(e) {
-        const msg = `Hola ${appt.name}, soy la Dra. Jhoselyn Gonzales. Confirmo tu cita para el día ${appt.date} a las ${appt.time}. ¡Nos vemos!`;
+        const msg = `Hola ${appt.name}, soy la Abg. Jhoselyn Gonzales. Confirmo tu cita para el día ${appt.date} a las ${appt.time}. ¡Nos vemos!`;
         const url = `https://wa.me/${appt.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(msg)}`;
         window.open(url, '_blank');
     }
@@ -412,22 +413,22 @@ export default function AdminDashboard() {
 
     switch (lead.stage) {
       case 'NUEVO':
-        message = `Hola ${name}, soy la Dra. Jhoselyn Gonzales. He recibido tu consulta legal sobre ${area} en nuestro despacho. Me comunico contigo para orientarte y coordinar los detalles.`;
+        message = `Hola ${name}, soy la Abg. Jhoselyn Gonzales. He recibido tu consulta legal sobre ${area} en nuestro despacho. Me comunico contigo para orientarte y coordinar los detalles.`;
         break;
       case 'CONTACTADO':
-        message = `Hola ${name}, soy la Dra. Jhoselyn Gonzales. Dando seguimiento a nuestra conversación sobre ${area}, ¿tienes alguna duda o te gustaría agendar la asesoría formal?`;
+        message = `Hola ${name}, soy la Abg. Jhoselyn Gonzales. Dando seguimiento a nuestra conversación sobre ${area}, ¿tienes alguna duda o te gustaría agendar la asesoría formal?`;
         break;
       case 'ASESORIA':
-        message = `Hola ${name}, te saluda la Dra. Jhoselyn Gonzales. Te recuerdo nuestra cita de asesoría jurídica programada para revisar a fondo tu caso de ${area}.`;
+        message = `Hola ${name}, te saluda la Abg. Jhoselyn Gonzales. Te recuerdo nuestra cita de asesoría jurídica programada para revisar a fondo tu caso de ${area}.`;
         break;
       case 'PROPUESTA':
-        message = `Hola ${name}, te saluda la Dra. Jhoselyn Gonzales. Te escribo para consultar si pudiste revisar la propuesta y honorarios que te compartí para el trámite de ${area}.`;
+        message = `Hola ${name}, te saluda la Abg. Jhoselyn Gonzales. Te escribo para consultar si pudiste revisar la propuesta y honorarios que te compartí para el trámite de ${area}.`;
         break;
       case 'GANADO':
-        message = `Hola ${name}, te saluda la Dra. Jhoselyn Gonzales. Te confirmo que estamos avanzando con las actuaciones legales de tu caso de ${area}.`;
+        message = `Hola ${name}, te saluda la Abg. Jhoselyn Gonzales. Te confirmo que estamos avanzando con las actuaciones legales de tu caso de ${area}.`;
         break;
       default:
-        message = `Hola ${name}, soy la Dra. Jhoselyn Gonzales. Me pongo en contacto respecto a tu consulta de ${area}.`;
+        message = `Hola ${name}, soy la Abg. Jhoselyn Gonzales. Me pongo en contacto respecto a tu consulta de ${area}.`;
     }
 
     return `https://wa.me/${formattedPhone}?text=${encodeURIComponent(message)}`;
@@ -474,7 +475,7 @@ export default function AdminDashboard() {
           <img src="/logo.jpg" alt="Logo" style={{ height: '42px', borderRadius: '8px' }} />
           <div>
             <h2 style={{ fontSize: '1.15rem', color: '#0f172a', margin: 0, fontWeight: '700' }}>Bufete Digital</h2>
-            <span style={{ fontSize: '0.75rem', color: '#10b981', fontWeight: '600' }}>Dra. Jhoselyn Gonzales</span>
+            <span style={{ fontSize: '0.75rem', color: '#10b981', fontWeight: '600' }}>Abg. Jhoselyn Gonzales</span>
           </div>
         </div>
 
@@ -604,7 +605,7 @@ export default function AdminDashboard() {
         <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
             <h1 style={{ fontSize: '1.75rem', color: '#0f172a', margin: '0 0 0.25rem 0', fontWeight: '700' }}>
-              Bienvenida, Dra. Jhoselyn Gonzales
+              Bienvenida, Abg. Jhoselyn Gonzales
             </h1>
             <p style={{ color: '#64748b', margin: 0, fontSize: '0.92rem' }}>
               Control del embudo de marketing, prospectos y procesos legales del despacho.
@@ -612,7 +613,7 @@ export default function AdminDashboard() {
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <div style={{ textAlign: 'right' }}>
-              <div style={{ fontWeight: '600', fontSize: '0.9rem', color: '#0f172a' }}>Dra. Jhoselyn Gonzales</div>
+              <div style={{ fontWeight: '600', fontSize: '0.9rem', color: '#0f172a' }}>Abg. Jhoselyn Gonzales</div>
               <div style={{ fontSize: '0.75rem', color: '#10b981' }}>Administrador Principal</div>
             </div>
             <img src="/profile photo 1x1 vertical.png" alt="Admin" style={{ width: '46px', height: '46px', borderRadius: '50%', objectFit: 'cover', border: '2px solid #10b981', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }} />
@@ -677,7 +678,7 @@ export default function AdminDashboard() {
                   <Search size={18} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />
                   <input
                     type="text"
-                    placeholder="Buscar por cliente, teléfono o caso..."
+                    placeholder="Buscar por cliente, celular o caso..."
                     value={crmSearch}
                     onChange={e => setCrmSearch(e.target.value)}
                     style={{
@@ -1242,7 +1243,7 @@ export default function AdminDashboard() {
                         <tr key={appt.appointment_id} style={{ borderBottom: '1px solid #f1f5f9', transition: 'background 0.2s' }}>
                           <td style={{ padding: '1rem' }}>
                             <div style={{ fontWeight: '600', color: '#0f172a' }}>{appt.name}</div>
-                            <div style={{ fontSize: '0.85rem', color: '#64748b', marginTop: '0.2rem' }}>{appt.phone}</div>
+                            <div style={{ fontSize: '0.85rem', color: '#64748b', marginTop: '0.2rem' }}>{appt.phone}</div><p style={{fontSize: '.85rem', marginTop: '.5rem'}}>{appt.reason}</p><BookingDocuments appointment={appt} />
                           </td>
                           <td style={{ padding: '1rem' }}>
                             <div style={{ color: '#0f172a', fontWeight: '500' }}>{appt.date}</div>
@@ -1415,7 +1416,7 @@ export default function AdminDashboard() {
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontWeight: '600', color: '#334155', marginBottom: '0.35rem', fontSize: '0.85rem' }}>WhatsApp / Teléfono *</label>
+                  <label style={{ display: 'block', fontWeight: '600', color: '#334155', marginBottom: '0.35rem', fontSize: '0.85rem' }}>WhatsApp / Celular *</label>
                   <input
                     required
                     type="tel"
@@ -1875,7 +1876,7 @@ export default function AdminDashboard() {
               </div>
 
               <div>
-                <label style={{ fontSize: '0.85rem', color: '#64748b', marginBottom: '0.2rem', display: 'block' }}>Teléfono / WhatsApp</label>
+                <label style={{ fontSize: '0.85rem', color: '#64748b', marginBottom: '0.2rem', display: 'block' }}>Celular / WhatsApp</label>
                 <input required type="tel" value={editFormData.phone || ''} onChange={e => setEditFormData({...editFormData, phone: e.target.value})} style={{ padding: '0.8rem', borderRadius: '8px', border: '1px solid #cbd5e1', width: '100%', boxSizing: 'border-box' }} />
               </div>
 

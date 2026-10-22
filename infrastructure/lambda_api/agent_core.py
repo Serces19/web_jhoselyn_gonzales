@@ -16,7 +16,7 @@ bedrock_runtime = boto3.client('bedrock-runtime', region_name=os.environ.get('AW
 MODEL_ID = os.environ.get('BEDROCK_MODEL_ID', 'us.anthropic.claude-haiku-4-5-20251001-v1:0')
 MAX_TURNS = int(os.environ.get('MAX_CHAT_TURNS', '6'))
 
-BASE_SYSTEM_PROMPT = f"""Eres el Asistente Jurídico Virtual del despacho de la Dra. Jhoselyn Gonzales, abogada especialista con sede en Cochabamba, Bolivia y atención internacional (especialmente a residentes bolivianos en EEUU).
+BASE_SYSTEM_PROMPT = f"""Eres el Asistente Jurídico Virtual del despacho de la Abg. Jhoselyn Gonzales, abogada especialista con sede en Cochabamba, Bolivia y atención internacional (especialmente a residentes bolivianos en EEUU).
 
 {BUFETE_KNOWLEDGE}
 
@@ -29,9 +29,9 @@ PAUTAS DE CONVERSACIÓN POR FASE:
   * Haz UNA sola pregunta reflexiva que anime al usuario a contar más detalles ("¿Desde cuándo están pasando por esto?", "¿Dónde se encuentra la otra persona?").
 - FASE DE ORIENTACIÓN (Turnos 3 a 4):
   * Explica 2 o 3 ideas jurídicas claras basadas en la legislación boliviana (Ley 603, Código Civil, etc.).
-  * Resalta cómo el despacho de la Dra. Jhoselyn puede proteger sus derechos tanto si está en Bolivia como desde el exterior.
+  * Resalta cómo el despacho de la Abg. Jhoselyn puede proteger sus derechos tanto si está en Bolivia como desde el exterior.
 - FASE DE CIERRE Y CAPTURA (Turnos 5 a 6):
-  * Solicita cálidamente el nombre completo y un número de WhatsApp para que la Dra. Jhoselyn revise su caso personalmente.
+  * Solicita cálidamente el nombre completo y un número de WhatsApp para que la Abg. Jhoselyn revise su caso personalmente.
   * Si el usuario da su nombre real, invoca de inmediato la herramienta `save_lead_summary` con toda la información y detalles capturados.
 
 NORMAS OBLIGATORIAS:
@@ -180,7 +180,7 @@ def execute_save_lead(tool_input, session_id):
         return {
             "status": "success",
             "lead_id": lead_id,
-            "message": "Ficha legal registrada exitosamente para revisión de la Dra. Jhoselyn Gonzales."
+            "message": "Ficha legal registrada exitosamente para revisión de la Abg. Jhoselyn Gonzales."
         }
     except Exception as e:
         print(f"Error saving lead: {e}")
@@ -189,7 +189,7 @@ def execute_save_lead(tool_input, session_id):
 def build_turn_closing_message(turn_count):
     return (
         "Ha sido un verdadero gusto orientarte en esta consulta inicial. "
-        "Para brindarte el análisis legal exhaustivo que tu caso amerita y revisar documentos en detalle con la Dra. Jhoselyn Gonzales, "
+        "Para brindarte el análisis legal exhaustivo que tu caso amerita y revisar documentos en detalle con la Abg. Jhoselyn Gonzales, "
         "te invitamos a dar el siguiente paso:\n\n"
         "📅 **Agendar Consulta Privada:** [Ir al Calendario de Citas](/booking)\n"
         "💬 **WhatsApp Directo:** [+591 69512921](https://wa.me/59169512921)\n\n"
@@ -307,7 +307,7 @@ def process_chat_message(session_id, user_message):
         # Fallback graceful response
         final_response_text = (
             "Comprendo la importancia y delicadeza de tu situación. "
-            "He tomado nota de los aspectos que me comentas para que la Dra. Jhoselyn Gonzales "
+            "He tomado nota de los aspectos que me comentas para que la Abg. Jhoselyn Gonzales "
             "pueda evaluarlo minuciosamente. Puedes dejarnos tu nombre y WhatsApp para darte seguimiento prioritario, "
             "o agendar una consulta personalizada directamente en nuestra sección de Citas."
         )

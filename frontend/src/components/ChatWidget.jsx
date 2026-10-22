@@ -17,7 +17,7 @@ export default function ChatWidget() {
     {
       id: 'welcome',
       role: 'assistant',
-      text: '¡Hola! Soy el Asistente Jurídico Virtual de la Dra. Jhoselyn Gonzales. Cuéntame con toda confianza, ¿en qué situación legal o familiar te encuentras hoy?'
+      text: '¡Hola! Soy el Asistente Jurídico Virtual de la Abg. Jhoselyn Gonzales. Cuéntame con toda confianza, ¿en qué situación legal o familiar te encuentras hoy?'
     }
   ]);
   const [input, setInput] = useState('');
@@ -87,7 +87,7 @@ export default function ChatWidget() {
         {
           id: 'err_' + Date.now(),
           role: 'assistant',
-          text: 'Comprendo tu caso. Puedes dejarnos tu nombre y WhatsApp para que la Dra. Jhoselyn Gonzales evalúe tu situación de forma personalizada, o si prefieres, puedes agendar una cita directamente.'
+          text: 'Comprendo tu caso. Puedes dejarnos tu nombre y WhatsApp para que la Abg. Jhoselyn Gonzales evalúe tu situación de forma personalizada, o si prefieres, puedes agendar una cita directamente.'
         }
       ]);
     } finally {
@@ -185,7 +185,7 @@ export default function ChatWidget() {
                 <div style={{ fontWeight: '700', fontSize: '1rem', lineHeight: 1.2 }}>Asistente Jurídico</div>
                 <div style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.75)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                   <span style={{ width: '6px', height: '6px', backgroundColor: '#4ade80', borderRadius: '50%' }}></span>
-                  En línea · Dra. Jhoselyn Gonzales
+                  En línea · Abg. Jhoselyn Gonzales
                 </div>
               </div>
             </div>

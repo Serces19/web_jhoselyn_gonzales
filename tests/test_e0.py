@@ -8,7 +8,7 @@ def invoke(api, *args, **kwargs):
     return result['statusCode'],json.loads(result['body'])
 
 def reservation():
-    return {'name':'Test offline','phone':'+59170000000','date':'2099-10-13','time':'09:00','status':'APPROVED'}
+    return {'name':'Test offline','phone':'+59170000000','reason':'Antecedentes del caso para prueba offline','date':'2099-10-13','time':'09:00','status':'APPROVED'}
 
 def test_private_routes_and_aliases(api):
     for method,path in [('GET','/api/appointments'),('GET','/api/crm/leads'),('GET','/api/chat/leads'),('GET','/api/probono'),('PUT','/api/schedule'),('DELETE','/api/blog/id')]:

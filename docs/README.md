@@ -58,3 +58,5 @@ La separación es por propósito: estado existente, objetivo requerido, tareas y
 E0: cerrar seguridad/integridad y establecer recuperación/costos. E1: CRM, alta, agenda, dinero y métricas. E2: biblioteca/plantillas/procedimientos. E3: recordatorios y automatización selectiva. E4: WhatsApp API/RAG bajo decisión económica. Dependencias y criterios exactos: [tasks.md](specs/despacho-digital-coste-minimo/tasks.md).
 
 El inventario AWS se contrastó y E0 se desplegó; gasto específico del proyecto sigue sin atribución completa. Contenido/aviso aprobados operativamente; antes de expedientes reales siguen pendientes conservación y requisitos profesionales. SIAT sólo admite referencias manuales E1, sin emisión ni subida de adjuntos. Reglas jurídicas, licencias y condiciones Meta se resuelven en sus fases. Esos datos no se sustituyen por ejemplos ficticios. CRM está en desarrollo E1; documentos/RAG corresponden a entregas posteriores.
+
+Cambios locales de UI y agenda del 22/10/2026: [alcance, validación y despliegue](operations/public-site-refresh.md).

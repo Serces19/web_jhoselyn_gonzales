@@ -5,6 +5,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 from contracts import ApiError, text, phone
 from storage import db, put, wire, audit, transact, now, command, receipt, expected, version_condition
+import booking_documents
 
 appointments=db.Table(os.getenv('APPOINTMENTS_TABLE','Appointments'))
 blocks=db.Table(os.getenv('BLOCKS_TABLE','AvailabilityBlocks'))
@@ -31,6 +32,8 @@ def validate_slot(item):
         raise ApiError(422,'INVALID_DATE','Fecha u hora inválida') from None
     if date <= datetime.now(ZONE):
         raise ApiError(422,'PAST_SLOT','Selecciona un horario futuro')
+    if date.weekday() >= 5:
+        raise ApiError(422,'WEEKEND_CLOSED','La atención se realiza de lunes a viernes')
     schedule=configured_schedule()
     if item['time'] not in schedule['schedule'].get(DAYS[date.weekday()],[]):
         raise ApiError(422,'OUTSIDE_SCHEDULE','Horario no disponible')
@@ -46,13 +49,16 @@ def create(event, body, actor, admin=False):
     identifier,digest,existing=command(event,body,actor,'appointments')
     if existing:
         return existing
-    item={'name':text(body,'name',160,True),'phone':phone(body),'email':text(body,'email',254),'reason':text(body,'reason',4000),'date':text(body,'date',10,True),'time':text(body,'time',5,True)}
+    item={'name':text(body,'name',160,True),'phone':phone(body),'email':text(body,'email',254),'reason':text(body,'reason',4000,not admin),'date':text(body,'date',10,True),'time':text(body,'time',5,True)}
     row=validate_slot(item)
     status=body.get('status','PENDING_APPROVAL') if admin else 'PENDING_APPROVAL'
     if status not in STATUSES or status=='CANCELLED':
         raise ApiError(422,'INVALID_STATUS','Estado inválido')
     item.update(appointment_id=str(uuid.uuid4()),status=status,version=1,created_at=now())
+    item['documents']=booking_documents.manifest(body,item['appointment_id'])
     result={'appointment_id':item['appointment_id'],'status':status,'version':1}
+    if item['documents']:
+        result['documents']=item['documents']
     transact([put(appointments.name,item,'attribute_not_exists(appointment_id)'),put(slots.name,{'slot_id':slot_id(item),'appointment_id':item['appointment_id']},'attribute_not_exists(slot_id)'),schedule_check(row),receipt(identifier,digest,result),audit(actor,'create_appointment',item['appointment_id'])])
     return result
 
@@ -85,6 +91,8 @@ def availability(date):
         day=datetime.strptime(date,'%Y-%m-%d')
     except (ValueError,TypeError):
         raise ApiError(422,'INVALID_DATE','Fecha inválida') from None
+    if day.weekday() >= 5:
+        return {'available_times':[],'timezone':'America/La_Paz'}
     row=configured_schedule()
     if os.getenv('BOOKING_READY','false').lower()!='true':
         raise ApiError(503,'BOOKING_MIGRATION_REQUIRED','Agenda en mantenimiento')

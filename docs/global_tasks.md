@@ -21,3 +21,9 @@ Se completaron auditoría local, preparación de specs y consolidación document
 La [matriz](specs/despacho-digital-coste-minimo/traceability.md) mapea A2 a T01–T36. Aurora del antiguo F2/A2-09 fue sustituida por patrones DynamoDB T12; endurecimiento se adelanta a E0/primera entrega con datos. F0–F8 y checklists anteriores permanecen únicamente en [archivo histórico](archive/global_tasks_previous.md).
 
 No hay fecha final comprometida. Umbral mensual de aviso de infraestructura aprobado: USD 20; no es tope de factura ni cuota de IA. Actualizar tasks con evidencia; costo fijo mínimo sigue vigente. E1 puede avanzar en desarrollo aislado; calendario de conservación y obligaciones del despacho se resuelven antes del piloto con expedientes.
+
+## Ajustes solicitados al sitio · 2026-10-22
+
+Entrega local de contenido, identidad Abg., perfil profesional/docente, servicios, contacto, pagos y Programa Pro Bono. Se retiran estadísticas/reseñas sin fuente verificable y CTAs del contenido Sobre mí. Navegación fija compartida, menú móvil y Preguntas Frecuentes oculta. Agenda con motivo obligatorio, días laborables, errores visibles, reintentos idempotentes y carga privada de documentos; descarga administrativa disponible.
+
+El detalle de implementación, validación y pendientes del release está en [public-site-refresh](operations/public-site-refresh.md). Próximas acciones: recibir QR auténtico, confirmar datos de cuentas y enlaces de pago, revisar plan Terraform, desplegar API/almacenamiento antes del frontend y validar reserva/carga con datos autorizados. No se ha publicado esta entrega ni se ha cerrado E2 por esta carga acotada de documentos de consulta.

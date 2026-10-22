@@ -1,3 +1,4 @@
+import SiteHeader from '../components/SiteHeader';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CreditCard, Building2, CheckCircle, ChevronDown, ChevronUp, ArrowRight } from 'lucide-react';
@@ -6,24 +7,29 @@ const PAYMENT_METHODS = [
   {
     id: 'banco',
     icon: <Building2 size={28} />,
-    label: 'Transferencia Bancaria BNB (Bolivia)',
-    sublabel: '200 Bs · Transferencia o depósito bancario',
+    label: 'QR y transferencia BNB (Bolivia)',
+    sublabel: '200 Bs · QR, transferencia o depósito bancario',
     badge: 'Bolivia · 200 Bs',
     badgeColor: '#0f766e',
     color: '#0f766e',
     bg: '#f0fdfa',
     amount: '200 Bs',
     steps: [
-      'Realiza una transferencia a la cuenta BNB indicada abajo',
-      'Monto: 200 Bolivianos',
+      'Escanea el QR BNB desde tu aplicación bancaria o coordina una transferencia con el despacho',
+      'Ingresa el monto de la consulta: 200 Bolivianos. El QR no tiene un monto predefinido',
       'Coloca tu nombre completo como referencia / glosa',
       'Envía la captura de tu transferencia para habilitar tu cita'
     ],
     extra: (
       <div style={{ backgroundColor: '#f8fafc', borderRadius: '12px', padding: '1.5rem', margin: '1rem 0', display: 'flex', flexDirection: 'column', gap: '0.75rem', border: '1px solid #e2e8f0' }}>
+        <figure style={{ margin: '0 auto 1rem', width: '100%', maxWidth: '340px', textAlign: 'center' }}>
+          <a href="/QR_BNB.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Abrir QR de pago BNB en tamaño completo"><img src="/QR_BNB.jpeg" alt="QR BNB para pagar a Gonzales Tapia Jhoselyn Andrea. Ingresa 200 Bs para la consulta." width="656" height="1053" style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '12px' }} /></a>
+          <figcaption style={{ marginTop: '.75rem', color: '#475569', fontSize: '.9rem' }}>Ingresa <strong>200 Bs</strong> y verifica el destinatario en tu aplicación bancaria antes de pagar.</figcaption>
+          <a href="/QR_BNB.jpeg" download="QR_BNB_Jhoselyn_Gonzales.jpeg" style={{ display: 'inline-block', marginTop: '.75rem', color: 'var(--color-primary-dark)', textDecoration: 'underline' }}>Descargar QR BNB</a>
+        </figure>
         {[
           { label: 'Banco', value: 'Banco Nacional de Bolivia (BNB)' },
-          { label: 'Titular', value: 'Dra. Jhoselyn Gonzales' },
+          { label: 'Titular', value: 'Abg. Jhoselyn Gonzales' },
           { label: 'Monto Consulta', value: '200 BOB (Bolivianos)' },
           { label: 'N° de Cuenta', value: 'Coordinar por WhatsApp' },
           { label: 'Tipo de Cuenta', value: 'Caja de Ahorro' },
@@ -47,7 +53,7 @@ const PAYMENT_METHODS = [
     bg: '#faf5ff',
     amount: '20 USD / 20 EUR',
     steps: [
-      'Pago con cualquier tarjeta Visa, Mastercard o American Express internacional',
+      'Coordina con el despacho la disponibilidad del pago con tarjeta y solicita el enlace',
       'Monto: 20 USD (Estados Unidos / Resto del mundo) o 20 EUR (Europa)',
       'Procesamiento seguro y confirmación directa con el despacho',
       'Te enviamos el link de pago seguro o coordinamos directamente por WhatsApp'
@@ -58,10 +64,10 @@ const PAYMENT_METHODS = [
           Atención Internacional a Residentes en el Exterior
         </p>
         <p style={{ color: '#64748b', fontSize: '0.88rem', lineHeight: 1.6, marginBottom: '1.2rem', maxWidth: '500px', margin: '0 auto 1.2rem' }}>
-          Tarifa plana de <strong>20 USD o 20 EUR</strong> por consulta personalizada online (Zoom/Google Meet/WhatsApp).
+          Tarifa plana de <strong>20 USD o 20 EUR</strong> por consulta personalizada online (Google Meet).
         </p>
         <a
-          href="https://wa.me/59169512921?text=Hola%20Dra.%20Jhoselyn,%20resido%20en%20el%20extranjero%20y%20deseo%20pagar%20mi%20consulta%20(20%20USD/EUR)%20con%20tarjeta."
+          href="https://wa.me/59169512921?text=Hola%20Abg.%20Jhoselyn,%20resido%20en%20el%20extranjero%20y%20deseo%20pagar%20mi%20consulta%20(20%20USD/EUR)%20con%20tarjeta."
           target="_blank"
           rel="noopener noreferrer"
           style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', backgroundColor: '#7c3aed', color: '#fff', textDecoration: 'none', padding: '0.75rem 1.5rem', borderRadius: '8px', fontWeight: '700', fontSize: '0.9rem' }}
@@ -71,11 +77,17 @@ const PAYMENT_METHODS = [
       </div>
     ),
   },
+  ...[
+    { id: 'western', label: 'Western Union Express', sublabel: 'La comisión va por cuenta del cliente.', amount: '20 USD / 20 EUR', badge: 'Internacional', steps: ['Solicita los datos del destinatario al despacho antes del envío.', 'La comisión de Western Union Express va por cuenta del cliente.', 'Envía el comprobante por WhatsApp para su revisión.'] },
+    { id: 'ach', label: 'Transferencia ACH · Estados Unidos', sublabel: 'Cuenta en Estados Unidos · No tiene Zelle.', amount: '20 USD', badge: 'USD', steps: ['Solicita al despacho los datos de la cuenta en Estados Unidos.', 'Realiza una transferencia ACH en dólares. Esta cuenta no tiene Zelle.', 'Envía el comprobante por WhatsApp para su revisión.'] },
+    { id: 'euros', label: 'Cuenta en euros · Unión Europea', sublabel: 'Cuenta en la Unión Europea, en euros, sin código SWIFT.', amount: '20 EUR', badge: 'EUR', steps: ['Solicita los datos de la cuenta en euros al despacho.', 'La cuenta no tiene código SWIFT; confirma con el despacho los datos para transferir.', 'Envía el comprobante por WhatsApp para su revisión.'] }
+  ].map(method => ({ ...method, icon: <Building2 size={28} />, color: '#415536', bg: '#f1f3ed' })),
+
 ];
 
 export default function PagosPage() {
   const navigate = useNavigate();
-  const [openMethod, setOpenMethod] = useState(null);
+  const [openMethod, setOpenMethod] = useState('banco');
   const [step, setStep] = useState('select'); // select | proof | done
   const [selectedMethod, setSelectedMethod] = useState(null);
   const [proofForm, setProofForm] = useState({ name: '', phone: '', amount: '200 Bs', notes: '' });
@@ -107,20 +119,7 @@ export default function PagosPage() {
   return (
     <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-background)', fontFamily: 'var(--font-sans)' }}>
       {/* Header */}
-      <header style={{ position: 'fixed', top: 0, left: 0, right: 0, backgroundColor: 'rgba(250,249,246,0.96)', backdropFilter: 'blur(10px)', zIndex: 100, padding: '1rem 0', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
-        <div className="container nav">
-          <div style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>
-            <img src="/logo.jpg" alt="Logo" style={{ height: '70px', width: 'auto', objectFit: 'contain' }} />
-          </div>
-          <nav className="nav-links">
-            <a href="/sobre-mi" className="nav-link">Sobre Mí</a>
-            <a href="/#servicios" className="nav-link">Servicios</a>
-            <a href="/faq" className="nav-link">FAQ</a>
-            <a href="/contacto" className="nav-link">Contacto</a>
-            <button onClick={() => navigate('/booking')} className="btn-primary" style={{ padding: '0.5rem 1rem' }}>Agendar Cita</button>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main style={{ paddingTop: '8rem', paddingBottom: '5rem' }}>
         <div className="container" style={{ maxWidth: '860px' }}>
@@ -137,7 +136,7 @@ export default function PagosPage() {
                   Métodos de Pago y Tarifas
                 </h1>
                 <p style={{ color: '#64748b', fontSize: '1.1rem', maxWidth: '640px', lineHeight: 1.7 }}>
-                  Tarifa clara y transparente: <strong>200 Bs</strong> para residentes en Bolivia y <strong>20 USD o 20 EUR</strong> para bolivianos en el extranjero.
+                  <strong>200 Bs</strong> para residentes en Bolivia y <strong>20 USD o 20 EUR</strong> para personas en el extranjero. La atención a extranjeros corresponde a problemáticas jurídicas en Bolivia.
                 </p>
               </div>
 
@@ -196,7 +195,7 @@ export default function PagosPage() {
                   <h3 style={{ fontFamily: 'var(--font-serif)', color: '#fff', fontSize: '1.5rem', marginBottom: '0.5rem' }}>¿Tienes dudas sobre el pago?</h3>
                   <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.9rem', lineHeight: 1.6, margin: 0 }}>Escríbenos por WhatsApp y te orientamos sobre el método más conveniente para tu ubicación.</p>
                 </div>
-                <a href={`${whatsappBase}?text=${encodeURIComponent('Hola Dra. Jhoselyn, tengo dudas sobre las opciones de pago.')}`} target="_blank" rel="noopener noreferrer" style={{ backgroundColor: '#25D366', color: '#fff', padding: '0.9rem 1.75rem', borderRadius: '10px', fontWeight: '700', textDecoration: 'none', fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: '0.5rem', whiteSpace: 'nowrap' }}>
+                <a href={`${whatsappBase}?text=${encodeURIComponent('Hola Abg. Jhoselyn, tengo dudas sobre las opciones de pago.')}`} target="_blank" rel="noopener noreferrer" style={{ backgroundColor: '#25D366', color: '#fff', padding: '0.9rem 1.75rem', borderRadius: '10px', fontWeight: '700', textDecoration: 'none', fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: '0.5rem', whiteSpace: 'nowrap' }}>
                   💬 Consultar por WhatsApp
                 </a>
               </div>
@@ -279,7 +278,6 @@ export default function PagosPage() {
             <a href="/sobre-mi" style={{ color: 'rgba(255,255,255,0.6)', textDecoration: 'none', fontSize: '0.88rem' }}>Sobre Mí</a>
             <a href="/#servicios" style={{ color: 'rgba(255,255,255,0.6)', textDecoration: 'none', fontSize: '0.88rem' }}>Servicios</a>
             <a href="/blog" style={{ color: 'rgba(255,255,255,0.6)', textDecoration: 'none', fontSize: '0.88rem' }}>Blog</a>
-            <a href="/faq" style={{ color: 'rgba(255,255,255,0.6)', textDecoration: 'none', fontSize: '0.88rem' }}>FAQ</a>
             <a href="/contacto" style={{ color: 'rgba(255,255,255,0.6)', textDecoration: 'none', fontSize: '0.88rem' }}>Contacto</a>
           </div>
           <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.85rem' }}>© 2026 Jhoselyn Gonzales Abogada · Cochabamba, Bolivia</p>

@@ -186,3 +186,18 @@ Requisitos: [requirements.md](requirements.md). Diseño: [design.md](design.md).
 No repetir la promesa de 19 semanas sin medir capacidad. Estimar horas por tarea después de T01/T12 y sumar pruebas, datos de abogada, puesta en marcha y contingencia; registrar por separado espera externa Meta/SIAT. E0 es urgente; E1/E2 entregan valor independientemente de E4.
 
 Responsabilidades: desarrollador implementa y prueba; abogada valida contenido, reglas y flujos; propietario AWS confirma presupuesto, recursos y despliegue. Los pendientes económicos/jurídicos bloquean la activación correspondiente, no la redacción de estas specs ni la corrección de fallos actuales.
+
+## T37 — Ajustes del sitio público y consulta previa (R17)
+
+- [x] Actualizar perfil, servicios, contacto, métodos de pago y Programa Pro Bono con información del titular.
+- [x] Unificar cabecera fija/móvil y ocultar Preguntas Frecuentes incluyendo acceso directo.
+- [x] Retirar estadísticas/reseñas sin fuente, CTAs de Sobre mí y textos solicitados.
+- [x] Excluir fines de semana, exigir motivo y mostrar fallos/reintentos de reserva.
+- [x] Implementar manifiestos y carga privada de PDF/JPG/PNG, descarga administrativa y pruebas offline de acceso/validación/idempotencia.
+- [x] Recibir e integrar QR auténtico BNB, con monto manual 200 Bs y descarga.
+- [ ] Verificar datos bancarios y enlaces de tarjeta pendientes de recibir.
+- [x] Revisar/aplicar Terraform y desplegar API antes del frontend; corregir preflights 401 y comprobar 204 con CORS restringido y privacidad preservada.
+- [ ] Completar publicación frontend y validar carga S3 de extremo a extremo con datos autorizados.
+- [ ] Validar reserva real de extremo a extremo con datos autorizados y comprobación administrativa; no crear datos ficticios en producción.
+
+Estado: implementación local, publicación pendiente. Evidencia y límites: [public-site-refresh](../../operations/public-site-refresh.md).

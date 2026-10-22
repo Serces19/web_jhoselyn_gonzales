@@ -1,6 +1,7 @@
+import SiteHeader from '../components/SiteHeader';
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Send, ArrowLeft } from 'lucide-react';
+import { Send, } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 
 export default function ChatPage() {
@@ -10,7 +11,7 @@ export default function ChatPage() {
     {
       id: 'welcome',
       role: 'assistant',
-      text: 'Hola. Soy el asistente virtual de la Dra. Jhoselyn Gonzales.\n\nPuedes contarme con total confianza cuál es tu situación. Estoy aquí para escucharte.'
+      text: 'Hola. Soy el asistente virtual de la Abg. Jhoselyn Gonzales.\n\nPuedes contarme con total confianza cuál es tu situación. Estoy aquí para escucharte.'
     }
   ]);
   const [input, setInput] = useState('');
@@ -105,66 +106,13 @@ export default function ChatPage() {
       fontFamily: 'var(--font-sans)'
     }}>
       {/* Minimal header */}
-      <header style={{
-        backgroundColor: '#FAFAF8',
-        borderBottom: '1px solid #e8e6e1',
-        padding: '1rem 2rem',
-        display: 'flex',
-        alignItems: 'center',
-        gap: '1.5rem',
-        flexShrink: 0
-      }}>
-        <button
-          onClick={() => navigate('/')}
-          style={{
-            background: 'none',
-            border: 'none',
-            cursor: 'pointer',
-            color: '#94a3b8',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.4rem',
-            fontSize: '0.88rem',
-            padding: '0.3rem 0',
-            fontFamily: 'var(--font-sans)'
-          }}
-        >
-          <ArrowLeft size={16} /> Volver
-        </button>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem' }}>
-          <div style={{
-            width: '34px', height: '34px', borderRadius: '50%',
-            overflow: 'hidden', border: '2px solid var(--color-primary)',
-            flexShrink: 0
-          }}>
-            <img src="/logo.jpg" alt="Logo" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-          </div>
-          <div>
-            <div style={{ fontWeight: '700', color: 'var(--color-primary-dark)', fontSize: '0.95rem', lineHeight: 1.2 }}>
-              Asistente Jurídico
-            </div>
-            <div style={{ fontSize: '0.76rem', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-              <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#4ade80' }}></span>
-              Dra. Jhoselyn Gonzales
-            </div>
-          </div>
-        </div>
-
-        {/* Disclaimer */}
-        <div style={{
-          marginLeft: 'auto', fontSize: '0.76rem', color: '#b0a99a',
-          maxWidth: '340px', textAlign: 'right', lineHeight: 1.4
-        }}>
-          Este chat es orientativo. Para asesoría formal agenda una consulta con la Dra. Jhoselyn.
-        </div>
-      </header>
+      <SiteHeader />
 
       {/* Messages area */}
       <div style={{
         flex: 1,
         overflowY: 'auto',
-        padding: '2.5rem 1rem',
+        padding: '9rem 1rem 2.5rem',
         display: 'flex',
         flexDirection: 'column',
         gap: '1.5rem',
@@ -286,7 +234,7 @@ export default function ChatPage() {
               Consulta inicial completada ({turnCount}/6 mensajes)
             </p>
             <p style={{ margin: '0 0 1rem 0', fontSize: '0.86rem', color: '#64748b' }}>
-              Para una revisión detallada de tus documentos y asesoría personalizada con la Dra. Jhoselyn:
+              Para una revisión detallada de tus documentos y asesoría personalizada con la Abg. Jhoselyn:
             </p>
             <div style={{ display: 'flex', gap: '0.8rem', justifyContent: 'center', flexWrap: 'wrap' }}>
               <button

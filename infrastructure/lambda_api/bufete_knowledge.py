@@ -1,12 +1,13 @@
-# Base de Conocimiento Oficial — Despacho Dra. Jhoselyn Gonzales
+# Base de Conocimiento Oficial — Despacho Abg. Jhoselyn Gonzales
 BUFETE_KNOWLEDGE = """
 INFORMACIÓN OFICIAL Y VERIFICADA DEL BUFETE:
 
 1. TITULAR Y DESPACHO:
-- Dra. Jhoselyn Gonzales — Abogada Especialista, Conciliadora y Docente Universitaria en programas de Grado y Posgrado.
-- Ubicación física: Cochabamba, Bolivia (Avenida Heroínas y Oquendo).
-- Modalidades de atención: Presencial en Cochabamba y Virtual (videollamada Zoom/Meet/WhatsApp) para toda Bolivia y el exterior.
-- Atención especial internacional: Residentes bolivianos en el extranjero (Estados Unidos, España, Europa, etc.) para trámites consulares, poderes, divorcios a distancia, asistencia familiar y trámites en Derechos Reales sin tener que viajar a Bolivia.
+- Abg. Jhoselyn Gonzales — Abogada, docente universitaria en áreas sociales y jurídicas y tutora de trabajos académicos de pregrado y posgrado.
+- Ubicación física: calle Pasteur esq. Av. Heroínas, Nro. 0117 (puerta de madera, al lado de Edif. Andrade), Of. Nro. 2, Cochabamba, Bolivia.
+- Correo: jhoselyn.gonzales.legal@gmail.com. Celular / WhatsApp: +591 69512921.
+- Modalidades de atención: Presencial en Cochabamba y virtual por Google Meet. Agenda de lunes a viernes en hora de Bolivia.
+- Atención internacional a bolivianos y extranjeros con problemáticas jurídicas en Bolivia.
 
 2. ÁREAS DE ESPECIALIDAD:
 - Derecho de Familia (Ley 603 Código de las Familias):
@@ -14,7 +15,7 @@ INFORMACIÓN OFICIAL Y VERIFICADA DEL BUFETE:
   * Asistencia familiar (fijación, liquidación de devengados, incremento o cese de pensiones).
   * Guarda y custodia de hijos, régimen de visitas.
   * División de bienes gananciales y uniones libres.
-- Niñez y Adolescencia (Ley 548):
+- Niñez y Adolescencia: protección y bienestar integral conforme la Ley Nro. 548, Ley Nro. 070 y Ley Nro. 223 de Bolivia.
   * Permisos y autorizaciones de viaje al exterior para menores.
   * Tutela y medidas de protección.
 - Derecho Civil y Patrimonial:
@@ -22,7 +23,8 @@ INFORMACIÓN OFICIAL Y VERIFICADA DEL BUFETE:
   * Compraventa, saneamiento de títulos y minutas en Derechos Reales.
   * Contratos, desalojos y recuperación de inmuebles.
 - Solución de Conflictos y Conciliación Extrajudicial.
-- Casos Sociales / Pro Bono (evaluación socioeconómica).
+  * Acuerdos educativos neurodivergentes, acuerdos reguladores de divorcio y acuerdos transaccionales de asistencia familiar, guarda, régimen de visitas y de comunicación, y otros.
+- Programa Pro Bono: evaluación individual en Familia, Niñez, Adolescencia y Civil; hasta dos casos por semestre sujetos a complejidad y disponibilidad. Solicitar no garantiza aceptación; gastos externos excluidos salvo acuerdo expreso. Iniciativa privada que no sustituye asistencia pública.
 
 3. TARIFAS Y HONORARIOS DE CONSULTA:
 - Clientes residentes en Bolivia: 200 Bs por consulta jurídica personalizada (45-60 min).
@@ -30,10 +32,11 @@ INFORMACIÓN OFICIAL Y VERIFICADA DEL BUFETE:
 - La orientación inicial en el chat es gratuita y orientativa.
 
 4. OPCIONES DE PAGO HABILITADAS:
-- En Bolivia: Código QR interoperable bancario / Transferencia Bancaria Banco BNB.
-- Desde el Exterior: Pago seguro con Tarjeta de Débito / Crédito internacional o transferencia bancaria coordinada con el despacho.
+- En Bolivia: QR BNB disponible en /pagos y transferencia bancaria coordinada con el despacho. El QR no tiene monto predefinido: ingresar 200 Bs para la consulta y verificar destinatario Gonzales Tapia Jhoselyn Andrea antes de pagar. No inventar datos de cuenta.
+- Desde el exterior: Western Union Express (comisión a cargo del cliente), ACH a cuenta en Estados Unidos (sin Zelle), cuenta en euros en Unión Europea (sin código SWIFT) y pago con tarjeta coordinado con el despacho. Solicitar datos reales por contacto; no inventar cuentas o enlaces.
 
-5. DINÁMICA Y HERMENÉUTICA DE ATENCIÓN:
-- La consulta incluye análisis del caso, fundamentación en normativa boliviana, estrategia jurídica y resolución de dudas.
-- No incluye revisión exhaustiva ni redacción de documentos complejos en la consulta inicial (se cotizan como patrocinio por separado).
+5. COORDINACIÓN DE ATENCIÓN:
+- Al reservar se debe relatar brevemente el motivo y los antecedentes de la situación.
+- Se pueden adjuntar documentos PDF, JPG o PNG pertinentes para analizar antes de la consulta, desde la página de citas.
+- La solicitud queda pendiente de aprobación; pago y aprobación se coordinan con el despacho.
 """

@@ -1,3 +1,4 @@
+import SiteHeader from '../components/SiteHeader';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Lock, Unlock, TrendingUp, HelpCircle, ExternalLink } from 'lucide-react';
@@ -61,18 +62,7 @@ export default function FaqPage() {
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-background)', fontFamily: 'var(--font-sans)' }}>
-      <header style={{ position: 'fixed', top: 0, left: 0, right: 0, backgroundColor: 'rgba(250,249,246,0.95)', backdropFilter: 'blur(10px)', zIndex: 100, padding: '1rem 0', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
-        <div className="container nav">
-          <div style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>
-            <img src="/logo.jpg" alt="Logo" style={{ height: '70px', width: 'auto', objectFit: 'contain' }} />
-          </div>
-          <nav className="nav-links">
-            <a href="/#servicios" className="nav-link">Servicios</a>
-            <a href="/contacto" className="nav-link">Contacto</a>
-            <button onClick={() => navigate('/booking')} className="btn-primary" style={{ padding: '0.5rem 1rem' }}>Agendar Cita</button>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main style={{ paddingTop: '8rem', paddingBottom: '5rem' }}>
         <div className="container" style={{ maxWidth: '900px' }}>

@@ -58,7 +58,7 @@ function People({ people, onChange, onSelect }) {
       <strong>{person.display_name}</strong><span>{person.is_client ? 'Cliente' : 'Contacto'} · {(person.contacts || []).map(c => c.value).join(' · ') || 'Sin contactos registrados'}</span>
     </button>)}
     {cursor && <button onClick={() => search(true)}>Cargar más</button>}
-  </section><Form title="Agregar persona" fields={[field('display_name', 'Nombre completo'), { ...field('phone', 'Teléfono con código de país'), optional: true }, { ...field('email', 'Correo', 'email'), optional: true }, { ...field('is_client', 'Registrar como cliente', 'checkbox'), optional: true }]}
+  </section><Form title="Agregar persona" fields={[field('display_name', 'Nombre completo'), { ...field('phone', 'Celular con código de país'), optional: true }, { ...field('email', 'Correo', 'email'), optional: true }, { ...field('is_client', 'Registrar como cliente', 'checkbox'), optional: true }]}
     onSubmit={async values => { await deskRequest('/personas', { method: 'POST', body: { display_name: values.display_name, is_client: Boolean(values.is_client), contacts: contacts(values) } }); await onChange(); }}/></div>;
 }
 
@@ -90,7 +90,7 @@ function PersonDetail({ person, onChange, onOpenCase }) {
       onSubmit={async identifier => { await deskRequest('/personas/' + person.id, { method: 'PATCH', body: { expected_version: person.version, identifiers: [...(person.identifiers || []), identifier] } }); await onChange(person.id); }}/>
     <Form key={person.version} title="Actualizar persona" initial={{ display_name: person.display_name, is_client: person.is_client,
       phone: person.contacts.find(c => c.kind === 'PHONE')?.value || '', email: person.contacts.find(c => c.kind === 'EMAIL')?.value || '' }}
-      fields={[field('display_name', 'Nombre completo'), { ...field('phone', 'Teléfono con código de país'), optional: true }, { ...field('email', 'Correo', 'email'), optional: true }, { ...field('is_client', 'Cliente', 'checkbox'), optional: true }]}
+      fields={[field('display_name', 'Nombre completo'), { ...field('phone', 'Celular con código de país'), optional: true }, { ...field('email', 'Correo', 'email'), optional: true }, { ...field('is_client', 'Cliente', 'checkbox'), optional: true }]}
       onSubmit={async values => {
         // Preserve extra contacts/identifiers not edited by this compact form.
         const extra = person.contacts.filter((c, i) => i !== person.contacts.findIndex(x => x.kind === c.kind));
@@ -110,7 +110,7 @@ function Intake({ people, opportunity, onCreated }) {
     {error && <p className="desk-error">{error}</p>}{found.next_cursor && <button onClick={async () => { try { const page = await deskRequest('/personas', { query: { name: search, cursor: found.next_cursor } }); setFound({ ...page, items: [...found.items, ...page.items] }); } catch (err) { setError(err.message); } }}>Más personas</button>}
     {opportunity && <p className="desk-notice">Vinculado a oportunidad: {opportunity.summary}</p>}
     <Form key={opportunity?.id || 'new'} title="Nuevo asunto" initial={opportunity ? { person_id: opportunity.person_id } : {}} fields={[{ ...field('person_id', 'Reutilizar persona', 'select', options), optional: true },
-      { ...field('display_name', 'Nombre completo de la persona nueva'), optional: true }, { ...field('phone', 'Teléfono con código de país'), optional: true }, { ...field('email', 'Correo', 'email'), optional: true },
+      { ...field('display_name', 'Nombre completo de la persona nueva'), optional: true }, { ...field('phone', 'Celular con código de país'), optional: true }, { ...field('email', 'Correo', 'email'), optional: true },
       { ...field('counterparty_id', 'Contraparte registrada', 'select', options), optional: true }, { ...field('represented_id', 'Representado registrado', 'select', options), optional: true }, { ...field('payer_id', 'Pagador registrado', 'select', options), optional: true },
       field('title', 'Título del caso'), field('area', 'Área jurídica'), field('original_narrative', 'Relato original', 'textarea')]}
       onSubmit={async values => { const result = await deskRequest('/intake', { method: 'POST', body: {

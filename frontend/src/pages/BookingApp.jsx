@@ -1,263 +1,136 @@
-import React, { useState, useEffect, useRef } from 'react';
-import PrivacyHint from '../components/PrivacyHint';
-import { useNavigate } from 'react-router-dom';
-import { format, addDays, startOfToday, isSameDay } from 'date-fns';
+import { useState, useEffect, useRef } from 'react';
+import { format, addDays, isSameDay, isWeekend } from 'date-fns';
 import { es } from 'date-fns/locale';
-import { ArrowLeft, Calendar as CalendarIcon, Clock, CheckCircle } from 'lucide-react';
-import '../App.css'; // Reusing global styles
+import { Calendar, CheckCircle, ArrowLeft } from 'lucide-react';
+import SiteHeader from '../components/SiteHeader';
+import PrivacyHint from '../components/PrivacyHint';
+import { bookingRequest, validateDocuments, uploadDocuments } from '../api/booking';
+
+function boliviaToday() {
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/La_Paz', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+  const get = type => Number(parts.find(p => p.type === type).value);
+  return new Date(get('year'), get('month') - 1, get('day'));
+}
 
 export default function BookingApp() {
-  const navigate = useNavigate();
-  const pendingRequest = useRef(null);
-  const [bookingError, setBookingError] = useState('');
-  const [saving, setSaving] = useState(false);
-  const today = startOfToday();
-  const [selectedDate, setSelectedDate] = useState(addDays(today, 1));
+  const [dates] = useState(() => Array.from({ length: 42 }, (_, i) => addDays(boliviaToday(), i + 1)).filter(date => !isWeekend(date)).slice(0, 30));
+  const [selectedDate, setSelectedDate] = useState(dates[0]);
   const [selectedTime, setSelectedTime] = useState(null);
   const [availableTimes, setAvailableTimes] = useState([]);
   const [details, setDetails] = useState({ name: '', phone: '', email: '', reason: '' });
-  const [step, setStep] = useState(1); // 1: Date/Time, 2: Login/Details, 3: Confirmation
+  const [files, setFiles] = useState([]);
+  const [step, setStep] = useState(1);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+  const [retry, setRetry] = useState(0);
+  const [reservation, setReservation] = useState(null);
+  const [uploadError, setUploadError] = useState('');
+  const [uploaded, setUploaded] = useState([]);
+  const request = useRef(null);
+  const locked = useRef(false);
+  const errorBox = useRef(null);
 
   useEffect(() => {
-    const fetchAvailability = async () => {
-      if (selectedDate) {
-        const dateStr = format(selectedDate, 'yyyy-MM-dd');
-        try {
-          const res = await fetch(`${import.meta.env.VITE_API_ENDPOINT}/api/availability?date=${dateStr}`);
-          const data = await res.json();
-          if (!res.ok) throw new Error(data.error || 'No se pudo consultar la agenda');
-          setAvailableTimes(data.available_times || []);
-          setSelectedTime(null);
-        } catch (e) {
-          setBookingError(e.message); setAvailableTimes([]); setSelectedTime(null);
-        }
-      }
-    };
-    fetchAvailability();
-  }, [selectedDate]);
+    const controller = new AbortController();
+    setLoading(true); setError(''); setAvailableTimes([]); setSelectedTime(null);
+    bookingRequest(`/api/availability?date=${format(selectedDate, 'yyyy-MM-dd')}`, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(20000)]) })
+      .then(data => { if (!controller.signal.aborted) setAvailableTimes(data.available_times || []); })
+      .catch(e => { if (!controller.signal.aborted) setError(e.message); })
+      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    return () => controller.abort();
+  }, [selectedDate, retry]);
 
-  const generateDates = () => {
-    return Array.from({ length: 30 }).map((_, i) => addDays(today, i + 1));
-  };
+  useEffect(() => { if (error) errorBox.current?.focus(); }, [error]);
 
-  const handleNext = async () => {
-    if (saving) return;
-    setBookingError('');
-    if (step === 1 && selectedTime) {
-      setStep(2);
-    } else if (step === 2) {
-      if (!details.name || !details.phone) {
-        alert("Por favor ingrese su nombre y teléfono.");
-        return;
-      }
-      setSaving(true);
-      try {
-        const dateStr = format(selectedDate, 'yyyy-MM-dd');
-        const payload = {
-            name: details.name,
-            phone: details.phone,
-            email: details.email || '',
-            date: dateStr,
-            time: selectedTime,
-            reason: details.reason || 'Sin motivo especificado'
-        };
-        const fingerprint = JSON.stringify(payload);
-        if (pendingRequest.current?.fingerprint !== fingerprint) pendingRequest.current = { fingerprint, key: crypto.randomUUID() };
-        const res = await fetch(`${import.meta.env.VITE_API_ENDPOINT}/api/appointments`, {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json', 'Idempotency-Key': pendingRequest.current.key},
-            body: JSON.stringify(payload)
-        });
-        if(res.ok) {
-           pendingRequest.current = null; setStep(3);
-        } else {
-           const data = await res.json();
-           throw new Error(data.error || 'Error al agendar cita');
-        }
-      } catch (e) {
-          setBookingError(e.message || 'Error de conexión');
-      } finally { setSaving(false); }
+  const sendFiles = async data => {
+    setUploadError('');
+    try {
+      if (files.length && data.uploads?.length !== files.length) throw new Error('Carga no disponible');
+      await uploadDocuments(data.uploads || [], files, i => setUploaded(prev => [...new Set([...prev, i])]));
+    } catch {
+      setUploadError('Tu reserva ya está registrada, pero algunos documentos no se pudieron subir. Reintenta la carga sin crear otra reserva o coordina el envío con el despacho.');
     }
   };
 
-  return (
-    <div className="app" style={{ backgroundColor: '#faf9f6', minHeight: '100vh' }}>
-      <header className="header" style={{ position: 'relative', background: '#fff' }}>
-        <div className="container nav">
-          <div className="logo" onClick={() => navigate('/')} style={{ cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
-             <img src="/logo.jpg" alt="Logo" style={{ height: '90px', width: 'auto', objectFit: 'contain', borderRadius: '4px' }} />
+  const submit = async event => {
+    event.preventDefault();
+    if (locked.current) return;
+    setError('');
+    if (!details.name.trim() || !details.reason.trim()) { setError('Ingresa tu nombre y relata brevemente los antecedentes de tu situación.'); return; }
+    if (!/^\d{7,15}$/.test(details.phone.replace(/[\s()+.-]/g, ''))) { setError('Ingresa un celular válido con código de país (7 a 15 dígitos).'); return; }
+    locked.current = true; setSaving(true);
+    try {
+      const documents = validateDocuments(files);
+      const payload = { ...details, name: details.name.trim(), reason: details.reason.trim(), date: format(selectedDate, 'yyyy-MM-dd'), time: selectedTime, documents };
+      const fingerprint = JSON.stringify(payload);
+      if (request.current?.fingerprint !== fingerprint) request.current = { fingerprint, key: crypto.randomUUID(), payload };
+      const data = await bookingRequest('/api/appointments', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': request.current.key }, body: JSON.stringify(payload) });
+      if (!data.appointment_id) throw new Error('No se confirmó el registro. Reintenta con los mismos datos o contacta al despacho.');
+      setReservation(data); setStep(3);
+      await sendFiles(data);
+    } catch (e) {
+      setError(e.status === 409 ? 'El horario o la solicitud cambió. Si no cambiaste los datos tras un intento previo, consulta con el despacho antes de crear otra reserva.' : e.message);
+    } finally { locked.current = false; setSaving(false); }
+  };
+
+  const retryUpload = async () => {
+    if (locked.current) return;
+    locked.current = true; setSaving(true);
+    try {
+      const data = await bookingRequest('/api/appointments', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': request.current.key }, body: JSON.stringify(request.current.payload) });
+      await sendFiles(data);
+    } catch (e) { setUploadError(`La reserva sigue registrada. ${e.message}`); }
+    finally { locked.current = false; setSaving(false); }
+  };
+
+  return <div className="app" style={{ background: '#faf9f6' }}>
+    <SiteHeader />
+    <main className="container public-main" style={{ maxWidth: 850 }}>
+      <p className="eyebrow">Atención de lunes a viernes · Hora de Bolivia (UTC−4)</p>
+      <div className="booking-card" style={{ background: '#fff', borderRadius: 16, boxShadow: '0 10px 40px #0001' }}>
+        {step < 3 && <p style={{color: '#64748b'}}>Paso {step} de 2 · {step === 1 ? 'Fecha y horario' : 'Datos y antecedentes'}</p>}
+        {error && <div ref={errorBox} tabIndex={-1} role="alert" className="form-error">{error} <a href="https://wa.me/59169512921">Contactar al despacho</a></div>}
+        {step === 1 && <>
+          <h1 style={{fontFamily: 'var(--font-serif)', color: 'var(--color-primary-dark)'}}>Agendar cita</h1>
+          <p>Selecciona una fecha y un horario disponible. Consulta presencial en Cochabamba o virtual por Google Meet.</p>
+          <h2 style={{marginTop: '2rem'}}><Calendar size={20} /> Fecha</h2>
+          <div style={{display: 'flex', gap: '.7rem', overflowX: 'auto', padding: '1rem 0'}}>
+            {dates.map(date => <button key={date.toISOString()} type="button" className="day-choice" aria-pressed={isSameDay(date, selectedDate)} onClick={() => { if (!isSameDay(date, selectedDate)) { setSelectedTime(null); setLoading(true); setAvailableTimes([]); setSelectedDate(date); } }} style={{minWidth: 70, padding: '.8rem', borderRadius: 12, border: '1px solid #deddd3', background: isSameDay(date, selectedDate) ? 'var(--color-primary-dark)' : '#fff', color: isSameDay(date, selectedDate) ? '#fff' : 'inherit'}}>
+              <span style={{display: 'block'}}>{format(date, 'MMM', {locale: es})}</span><strong style={{fontSize: '1.4rem'}}>{format(date, 'dd')}</strong><span style={{display: 'block'}}>{format(date, 'EEE', {locale: es})}</span>
+            </button>)}
           </div>
-          <nav className="nav-links">
-            <button onClick={() => navigate('/login')} className="btn-secondary" style={{ padding: '0.4rem 1rem' }}>Iniciar Sesión</button>
-          </nav>
-        </div>
-      </header>
-
-      <main className="container" style={{ padding: '4rem 1rem', maxWidth: '800px' }}>
-        <p>Horarios del despacho: America/La_Paz (Bolivia).</p>
-        {bookingError && <p role="alert" style={{color:'#991b1b'}}>{bookingError}</p>}
-        <button onClick={() => step > 1 ? setStep(step - 1) : navigate('/')} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'none', color: '#4a5568', marginBottom: '2rem', fontSize: '1rem' }}>
-          <ArrowLeft size={18} /> Volver
-        </button>
-
-        <div style={{ backgroundColor: '#fff', borderRadius: '16px', padding: '3rem', boxShadow: '0 10px 40px rgba(0,0,0,0.05)' }}>
-          {step === 1 && (
-            <div className="animate-fade-in">
-              <h2 style={{ fontSize: '2rem', marginBottom: '0.5rem', color: 'var(--color-primary-dark)' }}>Agendar Cita</h2>
-              <p style={{ color: '#718096', marginBottom: '2rem' }}>Seleccione una fecha y hora disponible. Las consultas duran 1 hora.</p>
-
-              <div style={{ display: 'flex', gap: '2rem', flexDirection: 'column' }}>
-                {/* Date Picker (Horizontal Scroll or Grid) */}
-                <div>
-                  <h3 style={{ fontSize: '1.2rem', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <CalendarIcon size={20} color="var(--color-primary)" /> Fecha
-                  </h3>
-                  <div style={{ display: 'flex', gap: '1rem', overflowX: 'auto', paddingBottom: '1rem' }}>
-                    {generateDates().map((date, i) => (
-                      <div
-                        key={i}
-                        onClick={() => setSelectedDate(date)}
-                        style={{
-                          minWidth: '65px',
-                          padding: '0.8rem 0.5rem',
-                          borderRadius: '12px',
-                          border: isSameDay(date, selectedDate) ? '2px solid var(--color-primary-dark)' : '1px solid #e2e8f0',
-                          backgroundColor: isSameDay(date, selectedDate) ? 'var(--color-primary-dark)' : '#fff',
-                          color: isSameDay(date, selectedDate) ? '#fff' : 'inherit',
-                          textAlign: 'center',
-                          cursor: 'pointer',
-                          transition: 'all 0.2s'
-                        }}>
-                        <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', opacity: 0.8 }}>{format(date, 'MMM', { locale: es })}</div>
-                        <div style={{ fontSize: '1.2rem', fontWeight: '600', margin: '2px 0' }}>{format(date, 'dd')}</div>
-                        <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', opacity: 0.8 }}>{format(date, 'EEE', { locale: es })}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Time Picker */}
-                <div style={{ padding: '2rem' }}>
-                  <h3 style={{ fontSize: '1.25rem', color: '#2d3748', marginBottom: '1rem' }}>Horas disponibles</h3>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem' }}>
-                    {availableTimes.length === 0 ? <p style={{color: '#718096', gridColumn: 'span 3'}}>No hay horarios disponibles.</p> : availableTimes.map((time) => {
-                      return (
-                        <button
-                          key={time}
-                          onClick={() => setSelectedTime(time)}
-                          className="btn-secondary"
-                          style={{
-                            background: selectedTime === time ? 'var(--color-primary)' : '#fff',
-                            color: selectedTime === time ? '#fff' : 'var(--color-primary-dark)',
-                            border: selectedTime === time ? 'none' : '1px solid #e2e8f0',
-                            padding: '0.75rem',
-                            borderRadius: '8px',
-                            fontWeight: '500',
-                            cursor: 'pointer'
-                          }}
-                        >
-                          {time}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-
-              <div style={{ marginTop: '3rem', textAlign: 'right' }}>
-                <button
-                  onClick={handleNext}
-                  disabled={!selectedTime}
-                  className="btn-primary"
-                  style={{ opacity: selectedTime ? 1 : 0.5, cursor: selectedTime ? 'pointer' : 'not-allowed' }}>
-                  Continuar
-                </button>
-              </div>
-            </div>
-          )}
-
-          {step === 2 && (
-            <div className="animate-fade-in">
-              <h2 style={{ fontSize: '2rem', marginBottom: '1.5rem', color: 'var(--color-primary-dark)' }}>Confirmar Datos</h2>
-              <p style={{ color: '#718096', marginBottom: '2rem' }}>
-                Has seleccionado el <strong>{format(selectedDate, "d 'de' MMMM", { locale: es })}</strong> a las <strong>{selectedTime}</strong>.
-                Por favor ingresa tus datos o inicia sesión.
-              </p>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                <input type="text" placeholder="Nombre completo" className="form-control" value={details.name} onChange={e => setDetails({...details, name: e.target.value})} />
-                <input type="tel" placeholder="Número de WhatsApp" className="form-control" value={details.phone} onChange={e => setDetails({...details, phone: e.target.value})} />
-                <input type="email" placeholder="Correo electrónico (Opcional)" className="form-control" value={details.email} onChange={e => setDetails({...details, email: e.target.value})} />
-                <textarea placeholder="Motivo de la consulta (Opcional)" className="form-control" rows="3" value={details.reason} onChange={e => setDetails({...details, reason: e.target.value})}></textarea>
-              </div>
-
-              <div style={{ marginTop: '2rem', padding: '1.75rem', backgroundColor: '#FAF8F5', borderRadius: '14px', border: '1.5px solid #EAE5DC' }}>
-                <h4 style={{ color: 'var(--color-primary-dark)', marginBottom: '0.75rem', fontWeight: '700', fontSize: '1.05rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  💼 Hermenéutica y Tarifas de la Consulta
-                </h4>
-
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
-                  <div style={{ padding: '0.85rem', backgroundColor: '#fff', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-                    <span style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: '700', textTransform: 'uppercase' }}>Residentes en Bolivia</span>
-                    <div style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--color-primary-dark)', marginTop: '0.2rem' }}>200 Bs</div>
-                    <span style={{ fontSize: '0.78rem', color: '#94a3b8' }}>Coordina el medio de pago con el despacho</span>
-                  </div>
-                  <div style={{ padding: '0.85rem', backgroundColor: '#fff', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-                    <span style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: '700', textTransform: 'uppercase' }}>Exterior (EEUU / Europa)</span>
-                    <div style={{ fontSize: '1.25rem', fontWeight: '800', color: '#7c3aed', marginTop: '0.2rem' }}>20 USD / 20 EUR</div>
-                    <span style={{ fontSize: '0.78rem', color: '#94a3b8' }}>Tarjeta de Débito / Crédito</span>
-                  </div>
-                </div>
-
-                <div style={{ fontSize: '0.86rem', color: '#475569', lineHeight: 1.6, marginBottom: '1.2rem' }}>
-                  <ul style={{ margin: 0, paddingLeft: '1.2rem' }}>
-                    <li><strong>Duración:</strong> Sesión personalizada de 45 a 60 minutos con la Dra. Jhoselyn Gonzales.</li>
-                    <li><strong>Modalidad:</strong> Presencial (Despacho Cochabamba) o Virtual (Videollamada Zoom / Google Meet / WhatsApp).</li>
-                    <li><strong>Alcance:</strong> Análisis profundo del caso, fundamentación legal y trazado de estrategia. No incluye redacción de demandas complejas en esta primera sesión.</li>
-                    <li><strong>Confirmación:</strong> Tras confirmar tu reserva, realiza el pago y envía el comprobante para asegurar tu horario.</li>
-                  </ul>
-                </div>
-
-                <a href="/pagos" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', backgroundColor: 'var(--color-primary-dark)', color: '#fff', fontSize: '0.88rem', padding: '0.65rem 1.25rem', borderRadius: '8px', textDecoration: 'none', fontWeight: '600' }}>
-                  💳 Ver opciones de pago →
-                </a>
-              </div>
-
-              <PrivacyHint />
-              <div style={{ marginTop: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <button onClick={() => navigate('/login')} style={{ background: 'none', border: 'none', color: 'var(--color-primary-dark)', textDecoration: 'underline', cursor: 'pointer', fontSize: '0.9rem' }}>
-                  Acceso Administrativo
-                </button>
-                <button onClick={handleNext} className="btn-primary" style={{ padding: '0.85rem 1.8rem', fontSize: '1rem' }}>Confirmar Reserva</button>
-              </div>
-            </div>
-          )}
-
-          {step === 3 && (
-            <div className="animate-fade-in" style={{ textAlign: 'center', padding: '2rem 0' }}>
-              <CheckCircle size={64} color="var(--color-primary)" style={{ margin: '0 auto 1.5rem' }} />
-              <h2 style={{ fontSize: '2rem', marginBottom: '1rem', color: 'var(--color-primary-dark)' }}>¡Reserva Registrada!</h2>
-              <p style={{ color: '#4a5568', marginBottom: '1.5rem', maxWidth: '540px', margin: '0 auto 1.5rem', lineHeight: 1.6 }}>
-                Tu solicitud para el <strong>{format(selectedDate, "d 'de' MMMM", { locale: es })} a las {selectedTime}</strong> fue guardada y está pendiente de aprobación del despacho.
-              </p>
-
-              <div style={{ backgroundColor: '#FAF8F5', borderRadius: '12px', border: '1px solid #EAE5DC', padding: '1.25rem', maxWidth: '500px', margin: '0 auto 2rem', textAlign: 'left', fontSize: '0.9rem', color: '#475569' }}>
-                <strong>Siguiente paso para habilitar tu cita:</strong>
-                <p style={{ margin: '0.5rem 0 0' }}>
-                  Revisa las opciones de pago y coordina con el despacho por WhatsApp. El comprobante se envía allí manualmente; esta página no acredita el pago ni confirma la aprobación de la cita.
-                </p>
-              </div>
-
-              <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-                <button onClick={() => navigate('/')} className="btn-primary">Volver al Inicio</button>
-                <a href="/pagos" className="btn-secondary" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}>
-                  💳 Realizar Pago / Enviar Comprobante
-                </a>
-              </div>
-            </div>
-          )}
-        </div>
-      </main>
-    </div>
-  );
+          <h2 style={{margin: '1rem 0'}}>Horas disponibles</h2>
+          {loading ? <p role="status">Consultando agenda…</p> : error ? <button className="btn-secondary" onClick={() => setRetry(n => n + 1)}>Reintentar consulta de horarios</button> : availableTimes.length === 0 ? <p role="status">No hay horarios disponibles para esta fecha. Selecciona otro día.</p> : <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(90px, 1fr))', gap: '.7rem'}}>{availableTimes.map(time => <button key={time} type="button" className={selectedTime === time ? 'btn-primary' : 'btn-secondary'} aria-pressed={selectedTime === time} onClick={() => setSelectedTime(time)}>{time}</button>)}</div>}
+          <button className="btn-primary" style={{marginTop: '2rem'}} disabled={loading || !selectedTime} onClick={() => {setError(''); setStep(2);}}>Continuar</button>
+        </>}
+        {step === 2 && <form onSubmit={submit}>
+          <button type="button" className="btn-secondary" disabled={saving} onClick={() => {setError(''); setStep(1);}}><ArrowLeft size={16} /> Cambiar horario</button>
+          <h1 style={{fontFamily: 'var(--font-serif)', marginTop: '1.5rem'}}>Datos de la consulta</h1>
+          <p>{format(selectedDate, "EEEE d 'de' MMMM", {locale: es})} · {selectedTime} · Hora de Bolivia</p>
+          <fieldset disabled={saving} style={{border: 0, padding: 0, margin: '1.5rem 0'}} className="booking-fields">
+            <label>Nombre completo *<input required maxLength={160} autoComplete="name" className="form-control" value={details.name} onChange={e => setDetails({...details, name: e.target.value})} /></label>
+            <label>Celular / WhatsApp *<input required maxLength={32} type="tel" autoComplete="tel" className="form-control" value={details.phone} onChange={e => setDetails({...details, phone: e.target.value})} /><small>Incluye el código de país.</small></label>
+            <label>Correo electrónico (opcional)<input maxLength={254} type="email" autoComplete="email" className="form-control" value={details.email} onChange={e => setDetails({...details, email: e.target.value})} /></label>
+            <label>Motivo de la consulta *<textarea required maxLength={4000} rows={5} className="form-control" placeholder="Relata brevemente los antecedentes de tu situación." value={details.reason} onChange={e => setDetails({...details, reason: e.target.value})} /></label>
+            <label>Documentos para analizar antes de la consulta (opcional)<input type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple onChange={e => { const next = Array.from(e.target.files); try { validateDocuments(next); setFiles(next); setError(''); } catch (err) { setError(err.message); setFiles([]); e.target.value = ''; } }} /><small>Hasta 3 archivos PDF, JPG o PNG, de 5 MB cada uno. Adjunta los que consideres necesarios para analizar tu situación antes de la consulta.</small></label>
+            {files.length > 0 && <ul>{files.map((file, i) => <li key={`${i}-${file.name}`}>{file.name}</li>)}</ul>}
+          </fieldset>
+          <div className="notice"><strong>Consulta con la Abg. Jhoselyn Gonzales</strong><p>200 Bs en Bolivia · 20 USD o 20 EUR desde el exterior.<br />Atención a extranjeros con problemáticas jurídicas en Bolivia.<br />Duración: 45 a 60 minutos. Modalidad presencial o virtual por Google Meet.</p><p>La reserva queda pendiente de aprobación. Coordina el pago y envía el comprobante al despacho.</p><a href="/pagos" target="_blank" rel="noreferrer">Ver opciones de pago</a></div>
+          <PrivacyHint documents />
+          <button type="submit" disabled={saving} className="btn-primary" style={{marginTop: '1.5rem'}}>{saving ? 'Registrando reserva…' : 'Confirmar reserva'}</button>
+        </form>}
+        {step === 3 && <div aria-live="polite">
+          <CheckCircle size={52} color="var(--color-primary)" /><h1 style={{fontFamily: 'var(--font-serif)'}}>Reserva registrada</h1>
+          <p>Tu solicitud para el {format(selectedDate, "d 'de' MMMM", {locale: es})} a las {selectedTime} (Bolivia) está pendiente de aprobación del despacho.</p>
+          <p>Referencia: <strong>{reservation?.appointment_id}</strong></p>
+          {saving && <p role="status">Subiendo documentos… Mantén esta página abierta.</p>}
+          {files.length > 0 && <p>{uploaded.length} de {files.length} documentos subidos.</p>}
+          {uploadError && <div role="alert" className="form-error">{uploadError}<br /><button type="button" className="btn-secondary" disabled={saving} onClick={retryUpload}>Reintentar documentos</button></div>}
+          <p>Coordina el pago y la aprobación de tu cita con el despacho. Las consultas virtuales se realizan por Google Meet.</p>
+          <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap'}}><a className="btn-primary" href="/pagos">Ver opciones de pago</a><a className="btn-secondary" href="https://wa.me/59169512921">Contactar por WhatsApp</a></div>
+        </div>}
+      </div>
+    </main>
+  </div>;
 }

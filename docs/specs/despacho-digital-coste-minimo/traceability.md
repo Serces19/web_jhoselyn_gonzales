@@ -58,3 +58,7 @@ Cada grupo R tiene criterios en [requirements.md](requirements.md), mecanismo en
 | C12 | Alerta de fecha anterior no se envía tras cambio de plazo | Reintento atrasado, nueva versión y caída del worker |
 
 Las propiedades no certifican seguridad absoluta ni exactitud jurídica universal. Registrar evidencia observada, entorno, commit/versión, fecha y límites; no completar checkboxes por la mera existencia de un test.
+
+## Ampliación del sitio público · 2026-10-22
+
+R17.1–R17.5 → T37 → SiteHeader, AboutPage, LandingPage, ContactPage, PagosPage, ProBonoPage y BookingApp; `tests/test_booking_documents.py` cubre motivo, fines de semana, rechazo sin commit, tamaño/tipo, idempotencia y acceso administrativo. Evidencia y validación de publicación pendiente: [public-site-refresh](../../operations/public-site-refresh.md).

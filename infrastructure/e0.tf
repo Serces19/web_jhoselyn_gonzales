@@ -41,6 +41,23 @@ resource "aws_apigatewayv2_route" "public" {
   authorization_type = "NONE"
   target             = "integrations/${aws_apigatewayv2_integration.lambda_integration.id}"
 }
+
+# The authenticated ANY fallback also matches preflights unless OPTIONS has
+# an explicit unauthenticated route. Browsers never attach the user's JWT here.
+# HTTP API's CORS configuration limits origins, methods and headers.
+resource "aws_apigatewayv2_route" "options" {
+  api_id             = aws_apigatewayv2_api.http_api.id
+  route_key          = "OPTIONS /api/{proxy+}"
+  target             = "integrations/${aws_apigatewayv2_integration.lambda_integration.id}"
+  authorization_type = "NONE"
+}
+
+resource "aws_apigatewayv2_route" "admin_options" {
+  api_id             = aws_apigatewayv2_api.http_api.id
+  route_key          = "OPTIONS /api/admin/{proxy+}"
+  target             = "integrations/${aws_apigatewayv2_integration.lambda_integration.id}"
+  authorization_type = "NONE"
+}
 resource "aws_apigatewayv2_route" "admin" {
   api_id               = aws_apigatewayv2_api.http_api.id
   route_key            = "ANY /api/admin/{proxy+}"

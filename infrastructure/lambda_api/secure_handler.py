@@ -10,6 +10,7 @@ from contracts import ApiError, body_of, text, phone, money
 from security import route_access
 from storage import db, control, put, wire, audit, transact, now, page, update, delete, expected, command, receipt, version_condition
 import bookings
+import booking_documents
 
 appointments=bookings.appointments
 blocks=bookings.blocks
@@ -109,12 +110,17 @@ def dispatch(event, method, path, admin, actor, body):
         return 200,{'schedule':item['schedule'],'version':item['version']}
     if path=='/api/appointments':
         if method=='POST':
-            return 201,bookings.create(event,body,actor,admin)
+            return 201,booking_documents.with_uploads(bookings.create(event,body,actor,admin))
         if method=='GET':
             rows,cursor=page(appointments,query)
             return 200,{'appointments':rows,'next_cursor':cursor}
     if re.fullmatch(r'/api/appointments/[^/]+',path) and method=='PATCH':
         return 200,bookings.patch(path.split('/')[-1],body,actor)
+    if re.fullmatch(r'/api/appointments/[^/]+/documents',path) and method=='GET' and admin:
+        item=appointments.get_item(Key={'appointment_id':path.split('/')[-2]},ConsistentRead=True).get('Item')
+        if not item:
+            raise ApiError(404,'NOT_FOUND','Cita inexistente')
+        return 200,booking_documents.downloads(item)
     if path=='/api/blog' and method=='GET':
         rows,cursor=page(blog,query,None if admin else '#p = :p',None if admin else {':p':True},None if admin else {'#p':'published'})
         if not admin:

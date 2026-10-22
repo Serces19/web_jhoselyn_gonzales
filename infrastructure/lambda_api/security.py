@@ -37,6 +37,7 @@ def route_access(event, method, path):
     if public and not is_admin_path:
         return normalized, False, 'anonymous'
     private = normalized in ('/api/appointments','/api/schedule','/api/blog','/api/probono','/api/crm/leads','/api/chat/leads') or re.fullmatch(r'/api/(appointments|blog|probono|crm/leads|chat/leads)/[^/]+', normalized)
+    private = private or bool(re.fullmatch(r'/api/appointments/[^/]+/documents', normalized))
     if not private:
         raise ApiError(404, 'NOT_FOUND', 'Ruta no encontrada')
     return normalized, True, require_admin(event)

@@ -1,6 +1,7 @@
+import SiteHeader from '../components/SiteHeader';
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Calendar, Tag } from 'lucide-react';
+import { ArrowLeft, Calendar, } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 
 export default function BlogPost() {
@@ -19,24 +20,12 @@ export default function BlogPost() {
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-background)', fontFamily: 'var(--font-sans)' }}>
-      <header style={{ position: 'fixed', top: 0, left: 0, right: 0, backgroundColor: 'rgba(250,249,246,0.95)', backdropFilter: 'blur(10px)', zIndex: 100, padding: '1rem 0', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
-        <div className="container nav">
-          <div style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>
-            <img src="/logo.jpg" alt="Logo" style={{ height: '70px', width: 'auto', objectFit: 'contain' }} />
-          </div>
-          <nav className="nav-links">
-            <button onClick={() => navigate('/blog')} className="nav-link" style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1rem' }}>
-              <ArrowLeft size={18} /> Blog
-            </button>
-            <button onClick={() => navigate('/booking')} className="btn-primary" style={{ padding: '0.5rem 1rem' }}>Agendar Cita</button>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main style={{ paddingTop: '8rem', paddingBottom: '5rem' }}>
         <div className="container" style={{ maxWidth: '760px' }}>
           {loading && <div style={{ textAlign: 'center', padding: '5rem', color: '#94a3b8' }}>Cargando...</div>}
-          
+
           {notFound && (
             <div style={{ textAlign: 'center', padding: '5rem' }}>
               <h2 style={{ fontFamily: 'var(--font-serif)', color: 'var(--color-primary-dark)', marginBottom: '1rem' }}>Artículo no encontrado</h2>

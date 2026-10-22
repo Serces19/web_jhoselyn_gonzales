@@ -1,5 +1,5 @@
 import React, { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import LandingPage from './pages/LandingPage';
 import AboutPage from './pages/AboutPage';
 import BookingApp from './pages/BookingApp';
@@ -9,7 +9,6 @@ import BlogPage from './pages/BlogPage';
 import BlogPost from './pages/BlogPost';
 import ContactPage from './pages/ContactPage';
 import ProBonoPage from './pages/ProBonoPage';
-import FaqPage from './pages/FaqPage';
 import PagosPage from './pages/PagosPage';
 import ChatPage from './pages/ChatPage';
 import PrivacyPage from './pages/PrivacyPage';
@@ -30,7 +29,8 @@ function App() {
         <Route path="/blog/:slug" element={<BlogPost />} />
         <Route path="/contacto" element={<ContactPage />} />
         <Route path="/probono" element={<ProBonoPage />} />
-        <Route path="/faq" element={<FaqPage />} />
+        <Route path="/faq" element={<Navigate to="/" replace />} />
+        <Route path="/preguntas-frecuentes" element={<Navigate to="/" replace />} />
         <Route path="/pagos" element={<PagosPage />} />
         <Route path="/chat" element={<ChatPage />} />
         <Route path="/privacidad" element={<PrivacyPage />} />

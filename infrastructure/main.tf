@@ -281,6 +281,7 @@ resource "aws_lambda_function" "api_handler" {
       COGNITO_ISSUER             = "https://cognito-idp.us-east-1.amazonaws.com/${aws_cognito_user_pool.pool.id}"
       COGNITO_CLIENT_ID          = aws_cognito_user_pool_client.client.id
       BOOKING_READY              = tostring(var.booking_ready)
+      BOOKING_DOCUMENTS_BUCKET   = aws_s3_bucket.booking_documents.id
       CHAT_AI_ENABLED            = tostring(var.chat_ai_enabled)
       AI_MONTHLY_BUDGET_MICROUSD = tostring(var.ai_monthly_budget_microusd)
       AI_DAILY_BUDGET_MICROUSD   = tostring(var.ai_daily_budget_microusd)

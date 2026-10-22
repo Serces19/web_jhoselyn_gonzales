@@ -1,6 +1,7 @@
+import SiteHeader from '../components/SiteHeader';
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Calendar, Tag, ArrowRight, BookOpen } from 'lucide-react';
+import { Calendar, ArrowRight, BookOpen } from 'lucide-react';
 import { readCollection } from '../api/public';
 
 export default function BlogPage() {
@@ -16,24 +17,11 @@ export default function BlogPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  const whatsappMessage = encodeURIComponent("Hola, me gustaría información sobre sus servicios legales.");
-  const whatsappUrl = `https://wa.me/59169512921?text=${whatsappMessage}`;
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-background)', fontFamily: 'var(--font-sans)' }}>
       {/* Header */}
-      <header style={{ position: 'fixed', top: 0, left: 0, right: 0, backgroundColor: 'rgba(250,249,246,0.95)', backdropFilter: 'blur(10px)', zIndex: 100, padding: '1rem 0', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
-        <div className="container nav">
-          <div style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>
-            <img src="/logo.jpg" alt="Logo" style={{ height: '70px', width: 'auto', objectFit: 'contain' }} />
-          </div>
-          <nav className="nav-links">
-            <a href="/#servicios" className="nav-link">Servicios</a>
-            <a href="/contacto" className="nav-link">Contacto</a>
-            <button onClick={() => navigate('/booking')} className="btn-primary" style={{ padding: '0.5rem 1rem' }}>Agendar Cita</button>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main style={{ paddingTop: '8rem', paddingBottom: '5rem' }}>
         {error && <p role="alert" style={{textAlign:'center',color:'#991b1b'}}>{error}</p>}

@@ -169,3 +169,11 @@ Historia: como abogada, quiero separar captación y trabajo contratado, conserva
 Entrega E0: seguridad y confiabilidad actual. E1: CRM, alta, agenda y finanzas básicas. E2: biblioteca/plantillas/workflows manuales. E3: automatización selectiva, métricas avanzadas y reglas de plazos validadas. E4: WhatsApp API y RAG bajo decisión económica. E4 forma parte del plan completo, no del gasto base.
 
 No se crean automáticamente normas, reglas procesales, testimonios, tarifas del despacho, datos bancarios ni métricas. Pendientes de la abogada: textos/fotos, árbol, procedimientos, fuentes autorizadas, retención y facturación. Pendientes técnicos: inventario AWS, volumen real, presupuesto numérico, tarifas/región y número WhatsApp. Estos pendientes no impiden implementar permisos, validación o formularios manuales.
+
+## R17 — Ajustes del sitio público y documentos de consulta (2026-10-22)
+
+- R17.1: El sitio usa Abg., perfil profesional y docente/tutora provisto, datos de contacto actualizados y Programa Pro Bono con criterios, alcance, hasta dos casos por semestre y advertencias provistas. No publica estadísticas ni reseñas sin datos verificables.
+- R17.2: La navegación pública mantiene cabecera fija y menú móvil común. Preguntas Frecuentes permanece oculta mientras está en desarrollo, sin acceso al contenido mediante sus URLs públicas.
+- R17.3: Las reservas públicas exigen motivo/antecedentes y sólo ofrecen lunes a viernes en hora de Bolivia. Una falla de disponibilidad o guardado muestra un mensaje visible; los reintentos conservan la clave idempotente para el mismo payload.
+- R17.4: La reserva admite hasta tres documentos opcionales PDF/JPG/PNG de hasta 5 MiB cada uno, carga directa a almacenamiento privado y descarga sólo administrativa con enlaces temporales. El fallo de carga posterior al guardado no oculta el éxito de la reserva ni crea otra cita al reintentar.
+- R17.5: Pagos informa Western Union Express con comisión a cargo del cliente, ACH en Estados Unidos sin Zelle y cuenta en euros en la Unión Europea sin SWIFT. La atención a extranjeros corresponde a problemáticas jurídicas en Bolivia; el QR y los datos de cuentas sólo se publican al recibir información auténtica.

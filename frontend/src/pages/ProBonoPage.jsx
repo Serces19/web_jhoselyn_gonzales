@@ -1,7 +1,8 @@
+import SiteHeader from '../components/SiteHeader';
 import React, { useState, useRef } from 'react';
 import PrivacyHint from '../components/PrivacyHint';
 import { useNavigate } from 'react-router-dom';
-import { Heart, FileText, CheckCircle, ArrowRight, AlertCircle } from 'lucide-react';
+import { Heart, FileText, } from 'lucide-react';
 
 export default function ProBonoPage() {
   const navigate = useNavigate();
@@ -33,26 +34,17 @@ export default function ProBonoPage() {
   };
 
   const criteria = [
-    'No contar con recursos económicos suficientes para contratar un abogado',
-    'Residir en Bolivia o ser ciudadano boliviano en situación vulnerable',
-    'El caso debe ser de naturaleza familiar, civil o relacionado con niñez',
-    'Disponer de documentación básica del caso',
+    'La situación de vulnerabilidad y necesidad de asistencia jurídica.',
+    'La imposibilidad o dificultad de acceder a representación legal particular.',
+    'La naturaleza y viabilidad jurídica del caso.',
+    'La correspondencia del caso con mis áreas de especialización.',
+    'La inexistencia de conflictos de intereses.',
+    'La disponibilidad de los cupos establecidos para el programa.'
   ];
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-background)', fontFamily: 'var(--font-sans)' }}>
-      <header style={{ position: 'fixed', top: 0, left: 0, right: 0, backgroundColor: 'rgba(250,249,246,0.95)', backdropFilter: 'blur(10px)', zIndex: 100, padding: '1rem 0', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
-        <div className="container nav">
-          <div style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>
-            <img src="/logo.jpg" alt="Logo" style={{ height: '70px', width: 'auto', objectFit: 'contain' }} />
-          </div>
-          <nav className="nav-links">
-            <a href="/#servicios" className="nav-link">Servicios</a>
-            <a href="/contacto" className="nav-link">Contacto</a>
-            <button onClick={() => navigate('/booking')} className="btn-primary" style={{ padding: '0.5rem 1rem' }}>Agendar Cita</button>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main style={{ paddingTop: '8rem', paddingBottom: '5rem' }}>
         <div className="container" style={{ maxWidth: '900px' }}>
@@ -62,33 +54,33 @@ export default function ProBonoPage() {
               <Heart size={34} style={{ color: 'var(--color-accent)' }} />
             </div>
             <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: '3.5rem', color: 'var(--color-primary-dark)', lineHeight: 1.1, marginBottom: '1rem', fontWeight: 700 }}>
-              Pro Bono
+              Programa Pro Bono
             </h1>
             <p style={{ color: '#64748b', fontSize: '1.15rem', maxWidth: '580px', margin: '0 auto', lineHeight: 1.7 }}>
-              Creemos que el acceso a la justicia es un derecho fundamental. Por eso, destinamos parte de nuestro tiempo a casos de personas en situación de vulnerabilidad que no pueden costear una asesoría legal.
+              Creo en el Derecho no solo como profesión, sino también como una herramienta de servicio y transformación social.
             </p>
           </div>
 
-          {/* Criteria */}
-          <div style={{ backgroundColor: '#fff', borderRadius: '20px', padding: '2.5rem', marginBottom: '3rem', border: '1px solid #f1f5f9', boxShadow: '0 2px 8px rgba(0,0,0,0.03)' }}>
-            <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.6rem', color: 'var(--color-primary-dark)', marginBottom: '0.5rem' }}>Criterios de Elegibilidad</h2>
-            <p style={{ color: '#94a3b8', marginBottom: '1.5rem', fontSize: '0.9rem' }}>Para ser considerado en nuestro programa Pro Bono debes cumplir con los siguientes requisitos:</p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              {criteria.map((c, i) => (
-                <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                  <CheckCircle size={20} style={{ color: 'var(--color-primary)', flexShrink: 0, marginTop: '2px' }} />
-                  <span style={{ color: '#334155', fontSize: '0.95rem', lineHeight: 1.5 }}>{c}</span>
-                </div>
-              ))}
-            </div>
-            <div style={{ marginTop: '1.5rem', padding: '1rem 1.25rem', backgroundColor: 'rgba(220,166,121,0.1)', borderRadius: '10px', borderLeft: '4px solid var(--color-accent)', display: 'flex', gap: '0.75rem' }}>
-              <AlertCircle size={18} style={{ color: 'var(--color-accent)', flexShrink: 0, marginTop: '2px' }} />
-              <p style={{ color: '#64748b', fontSize: '0.88rem', lineHeight: 1.6, margin: 0 }}>
-                Cada solicitud es evaluada individualmente. La aceptación al programa está sujeta a disponibilidad y criterio del equipo.
-              </p>
-            </div>
+          <div className="probono-copy">
+            <p className="eyebrow">Pro Bono | Compromiso con la comunidad</p>
+            <p>Como parte de mi compromiso con la comunidad, cada año destino determinados espacios de mi ejercicio profesional a la atención gratuita de casos seleccionados que involucren situaciones de vulnerabilidad y necesidad de asistencia jurídica.</p>
+            <p>La convocatoria se encuentra dirigida sólo a casos relacionados con <strong>Derecho de Familia, Niñez, Adolescencia y Derecho Civil</strong>, de acuerdo con mis áreas de especialización y con la disponibilidad establecida para cada periodo.</p>
+            <h2>¿Cómo funciona?</h2>
+            <p>Cada solicitud es evaluada de manera individual, considerando, entre otros aspectos:</p>
+            <ul>{criteria.map(c => <li key={c}>{c}</li>)}</ul>
+            <p className="notice">La presentación de una solicitud no implica la aceptación automática del caso. La asistencia pro bono estará sujeta a una evaluación previa y a la disponibilidad profesional.</p>
+            <h2>Alcance del servicio</h2>
+            <p>Dependiendo de las características del caso, la asistencia pro bono podrá comprender orientación jurídica, análisis de la situación, definición de estrategia, elaboración de determinados documentos y/o patrocinio y seguimiento del proceso, dentro del alcance acordado al momento de aceptar el caso.</p>
+            <p>Los gastos externos que pudieran generarse durante la tramitación, como certificaciones, legalizaciones, gastos notariales, peritajes, publicaciones u otros similares, no forman parte, salvo acuerdo expreso, del servicio profesional gratuito.</p>
+            <h2>Cupos</h2>
+            <p>Con el propósito de garantizar una atención responsable y de calidad, se habilitan <strong>hasta dos casos pro bono por semestre</strong>, pudiendo variar el número de casos atendidos de acuerdo con su complejidad y disponibilidad.</p>
+            <p>Cada caso asumido representa no solo una prestación profesional, sino también un compromiso con el acceso a la justicia, la protección de derechos y el servicio a nuestra comunidad.</p>
+            <h2>¿Consideras que tu situación podría ser atendida dentro del Programa Pro Bono?</h2>
+            <p>Puedes presentar tu solicitud para una evaluación inicial del caso.</p>
+            <a href="#solicitud-probono" className="btn-primary">Solicitar evaluación Pro Bono</a>
           </div>
 
+          <div id="solicitud-probono" />
           {/* Form */}
           {submitted ? (
             <div style={{ textAlign: 'center', backgroundColor: '#fff', borderRadius: '20px', padding: '4rem 2rem', border: '1px solid #f1f5f9' }}>
@@ -102,11 +94,11 @@ export default function ProBonoPage() {
           ) : (
             <div style={{ backgroundColor: '#fff', borderRadius: '20px', padding: '2.5rem', border: '1px solid #f1f5f9', boxShadow: '0 2px 8px rgba(0,0,0,0.03)' }}>
               <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.6rem', color: 'var(--color-primary-dark)', marginBottom: '0.5rem' }}>Solicitud de Asistencia Pro Bono</h2>
-              <p style={{ color: '#94a3b8', fontSize: '0.9rem', marginBottom: '2rem' }}>Completa el formulario con honestidad. Toda la información es confidencial.</p>
-              <form onSubmit={handleSubmit} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem' }}>
+              <p style={{ color: '#94a3b8', fontSize: '0.9rem', marginBottom: '2rem' }}>Comparte los antecedentes necesarios para la evaluación inicial. Consulta cómo tratamos tus datos antes de enviar.</p>
+              <form className="probono-form" onSubmit={handleSubmit} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem' }}>
                 {[
                   { label: 'Nombre Completo *', key: 'name', placeholder: 'Tu nombre completo', required: true },
-                  { label: 'Teléfono / WhatsApp *', key: 'phone', placeholder: '+591 XXXXXXXX', required: true },
+                  { label: 'Celular / WhatsApp *', key: 'phone', placeholder: '+591 XXXXXXXX', required: true },
                   { label: 'Correo Electrónico', key: 'email', placeholder: 'tu@correo.com', required: false, type: 'email' },
                   { label: 'Ciudad / Municipio *', key: 'location', placeholder: 'Ej. Cochabamba', required: true },
                 ].map(f => (
@@ -126,7 +118,7 @@ export default function ProBonoPage() {
                     <option>Guarda y Custodia de menores</option>
                     <option>Niñez y Adolescencia</option>
                     <option>Herencia / Sucesión</option>
-                    <option>Violencia doméstica</option>
+                    <option>Derecho Civil</option>
                     <option>Otro</option>
                   </select>
                 </div>
@@ -144,13 +136,17 @@ export default function ProBonoPage() {
                 </div>
                 <div style={{ gridColumn: '1 / -1' }}>
                   <button type="submit" disabled={sending} style={{ width: '100%', backgroundColor: 'var(--color-primary-dark)', color: '#fff', border: 'none', padding: '1rem', borderRadius: '10px', fontWeight: '700', fontSize: '1rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
-                    {sending ? 'Enviando solicitud...' : <><FileText size={18} /> Enviar Solicitud Pro Bono</>}
+                    {sending ? 'Enviando solicitud...' : <><FileText size={18} /> Solicitar evaluación Pro Bono</>}
                   </button>
                 </div>
               </form>
               <PrivacyHint />
             </div>
           )}
+          <div className="probono-copy" style={{marginTop: '2rem'}}>
+            <p>La presentación de una solicitud no genera un derecho automático a recibir patrocinio pro bono. Los casos serán evaluados individualmente y la decisión de aceptación estará sujeta a los criterios establecidos, a la disponibilidad de cupos y a la posibilidad de brindar una asistencia profesional responsable. La selección no estará basada en características personales que no guarden relación con la necesidad jurídica del caso.</p>
+            <p>El programa no sustituye los servicios de asistencia jurídica gratuita que correspondan a las instituciones públicas competentes. El programa es una iniciativa privada de responsabilidad social profesional, no un servicio público de defensa.</p>
+          </div>
         </div>
       </main>
 

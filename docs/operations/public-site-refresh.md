@@ -1,6 +1,6 @@
 # Sitio público y agenda — 22 de octubre de 2026
 
-Implementación solicitada durante la validación del proyecto. El 22/10/2026 se recibió `frontend/public/QR_BNB.jpeg` y se autorizó desplegar todo. Backend e infraestructura aplicados; publicación del frontend en curso.
+Implementación solicitada durante la validación del proyecto. El 22/10/2026 se recibió `frontend/public/QR_BNB.jpeg` y se autorizó desplegar todo, incluyendo publicación del QR en GitHub `Serces19/web_jhoselyn_gonzales`, rama `main`. Backend, infraestructura y frontend publicados. Amplify job 26 `SUCCEED`, commit `7b4f7ec50278515544e78bd02f23fe00567e0da3`.
 
 ## Contenido y diseño
 
@@ -34,7 +34,7 @@ Orden de publicación:
 2. Desplegar bucket, permisos, configuración Lambda y código API. Confirmar CORS S3 con origen real de Amplify.
 3. Publicar frontend después de la API; frontend nuevo contra API anterior puede reservar sin adjuntos, pero no confirmar carga de archivos.
 4. Probar con datos autorizados reserva, vista administrativa, subida/descarga y recuperación de fallo; comprobar aprobación/pago como procesos manuales existentes.
-5. Integrar QR auténtico al recibirlo y confirmar cuentas/enlace de tarjeta. Acordar conservación de documentos con el despacho.
+5. QR auténtico ya integrado y publicado. Confirmar cuentas/enlace de tarjeta y acordar conservación de documentos con el despacho.
 
 ## Incidente AWS diagnosticado y corregido
 
@@ -46,4 +46,4 @@ Terraform aplicado: 8 recursos creados, 5 actualizados, 0 destruidos. Se conserv
 
 Verificación posterior mediante `scripts/ops/diagnose_public_api.py --verify`: OPTIONS de reservas, Pro Bono y citas administrativas → 204 con origen y cabeceras correctos; disponibilidad → 200; GET privado sin JWT → 401; POST vacío → 422 sin escritura. Localhost continúa fuera del CORS productivo y la agenda de desarrollo usa proxy Vite. No se crearon citas ficticias ni se enviaron expedientes a AWS.
 
-La publicación del frontend se realiza con el repositorio conectado a Amplify. La comprobación de transporte no sustituye una reserva real con datos autorizados ni acredita pagos.
+La publicación del frontend se completó desde el repositorio conectado a Amplify, con build/deploy/verify correctos. Revisado en navegador productivo: nuevo menú, contenido de pagos y QR cargado a resolución original 656 × 1053; agenda cargando horarios reales y acceso al paso de datos con motivo obligatorio, documentos y Google Meet. No se envió el formulario. La comprobación de transporte no sustituye una reserva real con datos autorizados ni acredita pagos. La prueba humana de reserva y carga de documentos sigue registrada por separado en T37. Resultado de verificaciones productivas: [deployment-verification.json](deployment-verification.json).

@@ -8,7 +8,6 @@ import '../App.css';
 export default function SecureLogin() {
   const navigate = useNavigate();
   const user = useRef(null);
-  const attributes = useRef({});
   const [stage, setStage] = useState('password');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -42,9 +41,7 @@ export default function SecureLogin() {
       associateSecretCode: value => { setSecret(value); setStage('setup'); setBusy(false); },
       onFailure: fail,
     }),
-    newPasswordRequired: attrs => {
-      const { email_verified: _verified, phone_number_verified: _phone, sub: _sub, ...writable } = attrs;
-      attributes.current = writable;
+    newPasswordRequired: () => {
       setPassword(''); setStage('new-password'); setBusy(false);
     },
   };
@@ -55,7 +52,8 @@ export default function SecureLogin() {
       user.current = new CognitoUser({ Username: email, Pool: userPool });
       user.current.authenticateUser(new AuthenticationDetails({ Username: email, Password: password }), callbacks);
     } else if (stage === 'new-password') {
-      user.current.completeNewPasswordChallenge(password, attributes.current, callbacks);
+      // Cognito rechaza reenviar atributos ya definidos (email): sólo se envía la contraseña.
+      user.current.completeNewPasswordChallenge(password, {}, callbacks);
     } else if (stage === 'totp') {
       user.current.sendMFACode(code, callbacks, 'SOFTWARE_TOKEN_MFA');
     } else {

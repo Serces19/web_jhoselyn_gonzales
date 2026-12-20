@@ -15,7 +15,7 @@ MAX_SIZE = 5 * 1024 * 1024
 def bucket():
     value = os.getenv('BOOKING_DOCUMENTS_BUCKET')
     if not value:
-        raise ApiError(503, 'DOCUMENTS_NOT_CONFIGURED', 'La carga de documentos no está disponible. Puedes reservar sin adjuntos y coordinar su envío con el despacho.')
+        raise ApiError(503, 'DOCUMENTS_NOT_CONFIGURED', 'La carga de documentos no está disponible. Puedes reservar sin adjuntos y coordinar su envío conmigo.')
     return value
 
 

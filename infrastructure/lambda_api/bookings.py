@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo
 from contracts import ApiError, text, phone
 from storage import db, put, wire, audit, transact, now, command, receipt, expected, version_condition
 import booking_documents
+from holidays_bo import is_holiday
 
 appointments=db.Table(os.getenv('APPOINTMENTS_TABLE','Appointments'))
 blocks=db.Table(os.getenv('BLOCKS_TABLE','AvailabilityBlocks'))
@@ -20,7 +21,7 @@ def slot_id(item):
 def configured_schedule():
     row=blocks.get_item(Key={'block_id':'WEEKLY_SCHEDULE'},ConsistentRead=True).get('Item')
     if not row or not row.get('schedule'):
-        raise ApiError(503,'SCHEDULE_NOT_CONFIGURED','Horario no configurado; contacta al despacho')
+        raise ApiError(503,'SCHEDULE_NOT_CONFIGURED','Horario no configurado; contáctame por WhatsApp')
     return row
 
 def validate_slot(item):
@@ -34,6 +35,8 @@ def validate_slot(item):
         raise ApiError(422,'PAST_SLOT','Selecciona un horario futuro')
     if date.weekday() >= 5:
         raise ApiError(422,'WEEKEND_CLOSED','La atención se realiza de lunes a viernes')
+    if is_holiday(date.date()):
+        raise ApiError(422,'HOLIDAY_CLOSED','No atiendo en feriados nacionales; elige otra fecha')
     schedule=configured_schedule()
     if item['time'] not in schedule['schedule'].get(DAYS[date.weekday()],[]):
         raise ApiError(422,'OUTSIDE_SCHEDULE','Horario no disponible')
@@ -45,7 +48,7 @@ def schedule_check(row):
 
 def create(event, body, actor, admin=False):
     if os.getenv('BOOKING_READY','false').lower()!='true':
-        raise ApiError(503,'BOOKING_MIGRATION_REQUIRED','Agenda en mantenimiento; contacta al despacho')
+        raise ApiError(503,'BOOKING_MIGRATION_REQUIRED','Agenda en mantenimiento; contáctame por WhatsApp')
     identifier,digest,existing=command(event,body,actor,'appointments')
     if existing:
         return existing
@@ -91,7 +94,7 @@ def availability(date):
         day=datetime.strptime(date,'%Y-%m-%d')
     except (ValueError,TypeError):
         raise ApiError(422,'INVALID_DATE','Fecha inválida') from None
-    if day.weekday() >= 5:
+    if day.weekday() >= 5 or is_holiday(day.date()):
         return {'available_times':[],'timezone':'America/La_Paz'}
     row=configured_schedule()
     if os.getenv('BOOKING_READY','false').lower()!='true':

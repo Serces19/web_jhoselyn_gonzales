@@ -75,7 +75,7 @@ export default function BlogPost() {
               {/* CTA */}
               <div style={{ marginTop: '4rem', padding: '2.5rem', backgroundColor: 'var(--color-primary-dark)', borderRadius: '16px', textAlign: 'center' }}>
                 <h3 style={{ fontFamily: 'var(--font-serif)', color: '#fff', fontSize: '1.8rem', marginBottom: '0.75rem' }}>¿Tienes dudas sobre tu caso?</h3>
-                <p style={{ color: 'rgba(255,255,255,0.8)', marginBottom: '1.5rem' }}>Agenda una consulta y te ayudamos a entender tus opciones.</p>
+                <p style={{ color: 'rgba(255,255,255,0.8)', marginBottom: '1.5rem' }}>Agenda una consulta y te ayudaré a entender tus opciones.</p>
                 <button onClick={() => navigate('/booking')} style={{ backgroundColor: 'var(--color-accent-light)', color: 'var(--color-primary-dark)', border: 'none', padding: '0.9rem 2rem', borderRadius: '8px', fontWeight: '700', cursor: 'pointer', fontSize: '1rem' }}>
                   Agendar Consulta
                 </button>

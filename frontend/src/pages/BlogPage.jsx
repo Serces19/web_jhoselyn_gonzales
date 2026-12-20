@@ -36,7 +36,7 @@ export default function BlogPage() {
               Blog Legal
             </h1>
             <p style={{ color: '#64748b', fontSize: '1.15rem', maxWidth: '600px', lineHeight: 1.7 }}>
-              Información práctica sobre derecho familiar, niñez y patrimonio para que conozcas tus derechos y tomes mejores decisiones.
+              Comparto información práctica sobre derecho familiar, niñez y patrimonio para que conozcas tus derechos y tomes mejores decisiones.
             </p>
           </div>
 
@@ -50,10 +50,10 @@ export default function BlogPage() {
                 Próximamente
               </h3>
               <p style={{ color: '#64748b', fontSize: '1.1rem', maxWidth: '480px', margin: '0 auto 2rem' }}>
-                Estamos preparando contenido de calidad sobre derecho familiar, civil y patrimonial. ¡Vuelve pronto!
+                Estoy preparando contenido sobre derecho familiar, civil y patrimonial. ¡Vuelve pronto!
               </p>
               <button onClick={() => navigate('/contacto')} className="btn-primary">
-                Contáctanos
+                Contáctame
               </button>
             </div>
           ) : (

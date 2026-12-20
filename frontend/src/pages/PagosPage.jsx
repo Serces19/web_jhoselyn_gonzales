@@ -15,10 +15,10 @@ const PAYMENT_METHODS = [
     bg: '#f0fdfa',
     amount: '200 Bs',
     steps: [
-      'Escanea el QR BNB desde tu aplicación bancaria o coordina una transferencia con el despacho',
+      'Escanea el QR BNB desde tu aplicación bancaria o coordina conmigo una transferencia',
       'Ingresa el monto de la consulta: 200 Bolivianos. El QR no tiene un monto predefinido',
       'Coloca tu nombre completo como referencia / glosa',
-      'Envía la captura de tu transferencia para habilitar tu cita'
+      'Envíame la captura de tu transferencia para habilitar tu cita'
     ],
     extra: (
       <div style={{ backgroundColor: '#f8fafc', borderRadius: '12px', padding: '1.5rem', margin: '1rem 0', display: 'flex', flexDirection: 'column', gap: '0.75rem', border: '1px solid #e2e8f0' }}>
@@ -53,10 +53,10 @@ const PAYMENT_METHODS = [
     bg: '#faf5ff',
     amount: '20 USD / 20 EUR',
     steps: [
-      'Coordina con el despacho la disponibilidad del pago con tarjeta y solicita el enlace',
+      'Coordina conmigo la disponibilidad del pago con tarjeta y solicítame el enlace',
       'Monto: 20 USD (Estados Unidos / Resto del mundo) o 20 EUR (Europa)',
-      'Procesamiento seguro y confirmación directa con el despacho',
-      'Te enviamos el link de pago seguro o coordinamos directamente por WhatsApp'
+      'Confirmo tu pago directamente contigo',
+      'Te enviaré el enlace de pago seguro o lo coordinaremos directamente por WhatsApp'
     ],
     extra: (
       <div style={{ backgroundColor: '#faf5ff', borderRadius: '12px', padding: '1.5rem', margin: '1rem 0', border: '1px solid #e9d5ff', textAlign: 'center' }}>
@@ -78,9 +78,9 @@ const PAYMENT_METHODS = [
     ),
   },
   ...[
-    { id: 'western', label: 'Western Union Express', sublabel: 'La comisión va por cuenta del cliente.', amount: '20 USD / 20 EUR', badge: 'Internacional', steps: ['Solicita los datos del destinatario al despacho antes del envío.', 'La comisión de Western Union Express va por cuenta del cliente.', 'Envía el comprobante por WhatsApp para su revisión.'] },
-    { id: 'ach', label: 'Transferencia ACH · Estados Unidos', sublabel: 'Cuenta en Estados Unidos · No tiene Zelle.', amount: '20 USD', badge: 'USD', steps: ['Solicita al despacho los datos de la cuenta en Estados Unidos.', 'Realiza una transferencia ACH en dólares. Esta cuenta no tiene Zelle.', 'Envía el comprobante por WhatsApp para su revisión.'] },
-    { id: 'euros', label: 'Cuenta en euros · Unión Europea', sublabel: 'Cuenta en la Unión Europea, en euros, sin código SWIFT.', amount: '20 EUR', badge: 'EUR', steps: ['Solicita los datos de la cuenta en euros al despacho.', 'La cuenta no tiene código SWIFT; confirma con el despacho los datos para transferir.', 'Envía el comprobante por WhatsApp para su revisión.'] }
+    { id: 'western', label: 'Western Union Express', sublabel: 'La comisión va por cuenta del cliente.', amount: '20 USD / 20 EUR', badge: 'Internacional', steps: ['Solicítame los datos del destinatario antes del envío.', 'La comisión de Western Union Express va por cuenta del cliente.', 'Envíame el comprobante por WhatsApp para que lo revise.'] },
+    { id: 'ach', label: 'Transferencia ACH · Estados Unidos', sublabel: 'Cuenta en Estados Unidos · No tiene Zelle.', amount: '20 USD', badge: 'USD', steps: ['Solicítame los datos de la cuenta en Estados Unidos.', 'Realiza una transferencia ACH en dólares. Esta cuenta no tiene Zelle.', 'Envíame el comprobante por WhatsApp para que lo revise.'] },
+    { id: 'euros', label: 'Cuenta en euros · Unión Europea', sublabel: 'Cuenta en la Unión Europea, en euros, sin código SWIFT.', amount: '20 EUR', badge: 'EUR', steps: ['Solicítame los datos de la cuenta en euros.', 'La cuenta no tiene código SWIFT; confirma conmigo los datos para transferir.', 'Envíame el comprobante por WhatsApp para que lo revise.'] }
   ].map(method => ({ ...method, icon: <Building2 size={28} />, color: '#415536', bg: '#f1f3ed' })),
 
 ];
@@ -193,7 +193,7 @@ export default function PagosPage() {
               <div style={{ backgroundColor: 'var(--color-primary-dark)', borderRadius: '20px', padding: '2.5rem', display: 'flex', gap: '2rem', alignItems: 'center', flexWrap: 'wrap' }}>
                 <div style={{ flex: 1, minWidth: '220px' }}>
                   <h3 style={{ fontFamily: 'var(--font-serif)', color: '#fff', fontSize: '1.5rem', marginBottom: '0.5rem' }}>¿Tienes dudas sobre el pago?</h3>
-                  <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.9rem', lineHeight: 1.6, margin: 0 }}>Escríbenos por WhatsApp y te orientamos sobre el método más conveniente para tu ubicación.</p>
+                  <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.9rem', lineHeight: 1.6, margin: 0 }}>Escríbeme por WhatsApp y te orientaré sobre el método más conveniente para tu ubicación.</p>
                 </div>
                 <a href={`${whatsappBase}?text=${encodeURIComponent('Hola Abg. Jhoselyn, tengo dudas sobre las opciones de pago.')}`} target="_blank" rel="noopener noreferrer" style={{ backgroundColor: '#25D366', color: '#fff', padding: '0.9rem 1.75rem', borderRadius: '10px', fontWeight: '700', textDecoration: 'none', fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: '0.5rem', whiteSpace: 'nowrap' }}>
                   💬 Consultar por WhatsApp
@@ -242,7 +242,7 @@ export default function PagosPage() {
                   </div>
 
                   <div style={{ backgroundColor: '#fffbeb', borderRadius: '10px', padding: '1rem 1.25rem', border: '1px solid #fde68a', fontSize: '0.85rem', color: '#92400e', lineHeight: 1.5 }}>
-                    ⚡ Al enviar, se abrirá <strong>WhatsApp</strong> con el resumen de tu pago para que adjuntes la captura y confirmemos tu cita de inmediato.
+                    ⚡ Al enviar, se abrirá <strong>WhatsApp</strong> con el resumen de tu pago para que adjuntes la captura y yo confirme tu cita.
                   </div>
 
                   <button type="submit" disabled={sending} style={{ backgroundColor: 'var(--color-primary-dark)', color: '#fff', border: 'none', padding: '1rem', borderRadius: '10px', fontWeight: '700', fontSize: '1rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', fontFamily: 'var(--font-sans)', opacity: sending ? 0.7 : 1 }}>
@@ -259,7 +259,7 @@ export default function PagosPage() {
               <div style={{ fontSize: '4rem', marginBottom: '1.5rem' }}>🎉</div>
               <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '2.5rem', color: 'var(--color-primary-dark)', marginBottom: '1rem' }}>Resumen preparado para WhatsApp</h2>
               <p style={{ color: '#64748b', fontSize: '1.05rem', maxWidth: '480px', margin: '0 auto 2.5rem', lineHeight: 1.7 }}>
-                Adjunta el comprobante y pulsa Enviar en WhatsApp. La recepción y el pago se confirmarán después de la revisión del despacho.
+                Adjunta el comprobante y pulsa Enviar en WhatsApp. La recepción y el pago se confirmarán después de que los revise.
               </p>
               <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
                 <button onClick={() => navigate('/booking')} className="btn-primary" style={{ padding: '0.9rem 2rem' }}>Agendar una Cita</button>

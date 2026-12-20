@@ -4,7 +4,7 @@ import { LockKeyhole, Menu, X } from 'lucide-react';
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
-  const links = [['/sobre-mi', 'Sobre mí'], ['/#servicios', 'Servicios'], ['/blog', 'Blog'], ['/probono', 'Programa Pro Bono'], ['/pagos', 'Pagos'], ['/contacto', 'Contacto']];
+  const links = [['/sobre-mi', 'Sobre mí'], ['/#servicios', 'Servicios'], ['/blog', 'Blog'], ['/probono', 'Programa Pro Bono'], ['/neurodivergencia', 'Neurodivergencia e inclusión'], ['/pagos', 'Pagos'], ['/contacto', 'Contacto']];
   return <header className="header site-header">
     <div className="container nav">
       <Link to="/" aria-label="Jhoselyn Gonzales · Inicio" onClick={() => setOpen(false)}><img className="site-logo" src="/logo.jpg" alt="Jhoselyn Gonzales Abogada" /></Link>

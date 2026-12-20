@@ -1,6 +1,6 @@
 export async function bookingRequest(path, options = {}) {
   const endpoint = import.meta.env.VITE_API_ENDPOINT?.replace(/\/$/, '');
-  if (!endpoint) throw new Error('La agenda no está configurada. Contacta al despacho por WhatsApp.');
+  if (!endpoint) throw new Error('La agenda no está configurada. Contáctame por WhatsApp.');
   let response;
   try {
     response = await fetch(`${import.meta.env.DEV ? '' : endpoint}${path}`, { ...options, signal: options.signal || AbortSignal.timeout(20000) });
@@ -10,7 +10,7 @@ export async function bookingRequest(path, options = {}) {
   }
   const data = await response.json().catch(() => null);
   if (!response.ok || !data) {
-    const error = new Error(data?.error || 'La agenda no respondió correctamente. Vuelve a intentar o contacta al despacho.');
+    const error = new Error(data?.error || 'La agenda no respondió correctamente. Vuelve a intentar o contáctame.');
     error.status = response.status;
     throw error;
   }

@@ -12,6 +12,7 @@ import ProBonoPage from './pages/ProBonoPage';
 import PagosPage from './pages/PagosPage';
 import ChatPage from './pages/ChatPage';
 import PrivacyPage from './pages/PrivacyPage';
+import NeurodiversityPage from './pages/NeurodiversityPage';
 import './App.css';
 const DespachoPage = lazy(() => import('./pages/DespachoPage'));
 
@@ -31,6 +32,7 @@ function App() {
         <Route path="/probono" element={<ProBonoPage />} />
         <Route path="/faq" element={<Navigate to="/" replace />} />
         <Route path="/preguntas-frecuentes" element={<Navigate to="/" replace />} />
+        <Route path="/neurodivergencia" element={<NeurodiversityPage />} />
         <Route path="/pagos" element={<PagosPage />} />
         <Route path="/chat" element={<ChatPage />} />
         <Route path="/privacidad" element={<PrivacyPage />} />

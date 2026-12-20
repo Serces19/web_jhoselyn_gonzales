@@ -20,13 +20,13 @@ export default function ContactPage() {
     const opened = window.open(`${whatsappBase}?text=${msg}`, '_blank');
     setSending(false);
     if (opened) { opened.opener = null; setSent(true); }
-    else alert('Permite abrir WhatsApp y envía el mensaje para contactar al despacho.');
+    else alert('Permite abrir WhatsApp y envía el mensaje para contactarme.');
   };
 
   const contacts = [
     { icon: <Phone size={20} />, label: 'Celular / WhatsApp', value: '+591 69512921', href: whatsappBase },
     { icon: <Mail size={20} />, label: 'Correo Electrónico', value: 'jhoselyn.gonzales.legal@gmail.com', href: 'mailto:jhoselyn.gonzales.legal@gmail.com' },
-    { icon: <MapPin size={20} />, label: 'Oficina', value: 'calle Pasteur esq. Av. Heroínas, Nro. 0117 (puerta de madera, al lado de Edif. Andrade), Of. Nro. 2', href: 'https://maps.google.com/?q=Calle+Pasteur+Av+Heroinas+0117+Cochabamba+Bolivia' },
+    { icon: <MapPin size={20} />, label: 'Oficina', value: 'Avenida Papa Paulo, Edificio Torre Colombo, piso 2, oficina 5', href: 'https://www.google.com/maps/place/Edificio+Torre+Colombo/@-17.3815977,-66.1532199,17z/data=!4m6!3m5!1s0x93e374057c86918f:0x2712662c0d0ac62c!8m2!3d-17.3815977!4d-66.1532199' },
   ];
 
   const socials = [
@@ -47,10 +47,10 @@ export default function ContactPage() {
           {/* Hero */}
           <div style={{ marginBottom: '4rem' }}>
             <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: '3.5rem', color: 'var(--color-primary-dark)', lineHeight: 1.1, marginBottom: '1rem', fontWeight: 700 }}>
-              Estamos aquí<br />para escucharte
+              Estoy aquí<br />para escucharte
             </h1>
             <p style={{ color: '#64748b', fontSize: '1.15rem', maxWidth: '520px', lineHeight: 1.7 }}>
-              Contáctanos por el canal que prefieras. Respondemos todos los mensajes a la brevedad posible.
+              Contáctame por el canal que prefieras. Respondo todos los mensajes a la brevedad posible.
             </p>
           </div>
 
@@ -97,7 +97,7 @@ export default function ContactPage() {
               <div style={{ borderRadius: '16px', overflow: 'hidden', border: '1px solid #e2e8f0' }}>
                 <iframe
                   title="Ubicación"
-                  src="https://maps.google.com/maps?q=Calle+Pasteur+Av+Heroinas+0117+Cochabamba+Bolivia&output=embed"
+                  src="https://maps.google.com/maps?q=-17.3815977,-66.1532199&z=17&output=embed"
                   width="100%"
                   height="220"
                   style={{ border: 0, display: 'block' }}
@@ -120,8 +120,8 @@ export default function ContactPage() {
                 </div>
               ) : (
                 <>
-                  <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.7rem', color: 'var(--color-primary-dark)', marginBottom: '0.5rem' }}>Envíanos un mensaje</h2>
-                  <p style={{ color: '#94a3b8', fontSize: '0.9rem', marginBottom: '2rem' }}>Respuesta garantizada en menos de 24 horas hábiles.</p>
+                  <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.7rem', color: 'var(--color-primary-dark)', marginBottom: '0.5rem' }}>Envíame un mensaje</h2>
+                  <p style={{ color: '#94a3b8', fontSize: '0.9rem', marginBottom: '2rem' }}>Respondo en menos de 24 horas hábiles.</p>
                   <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                       <div>
@@ -157,7 +157,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: 'var(--color-primary-dark)', marginBottom: '0.4rem' }}>Mensaje *</label>
-                      <textarea required value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} placeholder="Cuéntanos brevemente sobre tu situación..." rows={5} style={{ width: '100%', padding: '0.8rem', borderRadius: '8px', border: '1.5px solid #e2e8f0', fontFamily: 'var(--font-sans)', fontSize: '0.95rem', resize: 'vertical', outline: 'none', boxSizing: 'border-box' }}
+                      <textarea required value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} placeholder="Cuéntame brevemente sobre tu situación..." rows={5} style={{ width: '100%', padding: '0.8rem', borderRadius: '8px', border: '1.5px solid #e2e8f0', fontFamily: 'var(--font-sans)', fontSize: '0.95rem', resize: 'vertical', outline: 'none', boxSizing: 'border-box' }}
                         onFocus={e => e.target.style.borderColor = 'var(--color-primary)'}
                         onBlur={e => e.target.style.borderColor = '#e2e8f0'} />
                     </div>

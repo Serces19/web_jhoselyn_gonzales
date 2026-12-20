@@ -9,6 +9,7 @@
 | Conocer código/operación existentes | [current-state.md](current-state.md) |
 | Revisar implementación E0 y requisitos de rollout | [operations/e0-progress.md](operations/e0-progress.md) |
 | Revisar desarrollo E1 y límite del piloto | [operations/e1-progress.md](operations/e1-progress.md) |
+| Ver contenidos de la web, feriados y fotos | [operations/content-update-2026-12.md](operations/content-update-2026-12.md) |
 | Consultar patrones privados y decisión DynamoDB | [data/access-patterns.md](data/access-patterns.md) |
 | Preparar importación de leads y corte | [operations/e1-migration.md](operations/e1-migration.md) |
 | Revisar inventario AWS real y costos de cuenta | [operations/baseline.md](operations/baseline.md) |

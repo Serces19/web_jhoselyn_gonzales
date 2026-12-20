@@ -4,6 +4,7 @@ import { es } from 'date-fns/locale';
 import { Calendar, CheckCircle, ArrowLeft } from 'lucide-react';
 import SiteHeader from '../components/SiteHeader';
 import PrivacyHint from '../components/PrivacyHint';
+import { isHoliday } from '../data/holidays';
 import { bookingRequest, validateDocuments, uploadDocuments } from '../api/booking';
 
 function boliviaToday() {
@@ -13,7 +14,7 @@ function boliviaToday() {
 }
 
 export default function BookingApp() {
-  const [dates] = useState(() => Array.from({ length: 42 }, (_, i) => addDays(boliviaToday(), i + 1)).filter(date => !isWeekend(date)).slice(0, 30));
+  const [dates] = useState(() => Array.from({ length: 42 }, (_, i) => addDays(boliviaToday(), i + 1)).filter(date => !isWeekend(date) && !isHoliday(format(date, 'yyyy-MM-dd'))).slice(0, 30));
   const [selectedDate, setSelectedDate] = useState(dates[0]);
   const [selectedTime, setSelectedTime] = useState(null);
   const [availableTimes, setAvailableTimes] = useState([]);
@@ -49,7 +50,7 @@ export default function BookingApp() {
       if (files.length && data.uploads?.length !== files.length) throw new Error('Carga no disponible');
       await uploadDocuments(data.uploads || [], files, i => setUploaded(prev => [...new Set([...prev, i])]));
     } catch {
-      setUploadError('Tu reserva ya está registrada, pero algunos documentos no se pudieron subir. Reintenta la carga sin crear otra reserva o coordina el envío con el despacho.');
+      setUploadError('Tu reserva ya está registrada, pero algunos documentos no se pudieron subir. Reintenta la carga sin crear otra reserva o coordina el envío conmigo.');
     }
   };
 
@@ -66,11 +67,11 @@ export default function BookingApp() {
       const fingerprint = JSON.stringify(payload);
       if (request.current?.fingerprint !== fingerprint) request.current = { fingerprint, key: crypto.randomUUID(), payload };
       const data = await bookingRequest('/api/appointments', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': request.current.key }, body: JSON.stringify(payload) });
-      if (!data.appointment_id) throw new Error('No se confirmó el registro. Reintenta con los mismos datos o contacta al despacho.');
+      if (!data.appointment_id) throw new Error('No se confirmó el registro. Reintenta con los mismos datos o contáctame.');
       setReservation(data); setStep(3);
       await sendFiles(data);
     } catch (e) {
-      setError(e.status === 409 ? 'El horario o la solicitud cambió. Si no cambiaste los datos tras un intento previo, consulta con el despacho antes de crear otra reserva.' : e.message);
+      setError(e.status === 409 ? 'El horario o la solicitud cambió. Si no cambiaste los datos tras un intento previo, consúltame antes de crear otra reserva.' : e.message);
     } finally { locked.current = false; setSaving(false); }
   };
 
@@ -87,10 +88,10 @@ export default function BookingApp() {
   return <div className="app" style={{ background: '#faf9f6' }}>
     <SiteHeader />
     <main className="container public-main" style={{ maxWidth: 850 }}>
-      <p className="eyebrow">Atención de lunes a viernes · Hora de Bolivia (UTC−4)</p>
+      <p className="eyebrow">Atiendo de lunes a viernes, excepto feriados · Hora de Bolivia (UTC−4)</p>
       <div className="booking-card" style={{ background: '#fff', borderRadius: 16, boxShadow: '0 10px 40px #0001' }}>
         {step < 3 && <p style={{color: '#64748b'}}>Paso {step} de 2 · {step === 1 ? 'Fecha y horario' : 'Datos y antecedentes'}</p>}
-        {error && <div ref={errorBox} tabIndex={-1} role="alert" className="form-error">{error} <a href="https://wa.me/59169512921">Contactar al despacho</a></div>}
+        {error && <div ref={errorBox} tabIndex={-1} role="alert" className="form-error">{error} <a href="https://wa.me/59169512921">Contáctame</a></div>}
         {step === 1 && <>
           <h1 style={{fontFamily: 'var(--font-serif)', color: 'var(--color-primary-dark)'}}>Agendar cita</h1>
           <p>Selecciona una fecha y un horario disponible. Consulta presencial en Cochabamba o virtual por Google Meet.</p>
@@ -116,18 +117,18 @@ export default function BookingApp() {
             <label>Documentos para analizar antes de la consulta (opcional)<input type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple onChange={e => { const next = Array.from(e.target.files); try { validateDocuments(next); setFiles(next); setError(''); } catch (err) { setError(err.message); setFiles([]); e.target.value = ''; } }} /><small>Hasta 3 archivos PDF, JPG o PNG, de 5 MB cada uno. Adjunta los que consideres necesarios para analizar tu situación antes de la consulta.</small></label>
             {files.length > 0 && <ul>{files.map((file, i) => <li key={`${i}-${file.name}`}>{file.name}</li>)}</ul>}
           </fieldset>
-          <div className="notice"><strong>Consulta con la Abg. Jhoselyn Gonzales</strong><p>200 Bs en Bolivia · 20 USD o 20 EUR desde el exterior.<br />Atención a extranjeros con problemáticas jurídicas en Bolivia.<br />Duración: 45 a 60 minutos. Modalidad presencial o virtual por Google Meet.</p><p>La reserva queda pendiente de aprobación. Coordina el pago y envía el comprobante al despacho.</p><a href="/pagos" target="_blank" rel="noreferrer">Ver opciones de pago</a></div>
+          <div className="notice"><strong>Consulta con la Abg. Jhoselyn Gonzales</strong><p>200 Bs en Bolivia · 20 USD o 20 EUR desde el exterior.<br />Atiendo a extranjeros con problemáticas jurídicas en Bolivia.<br />Duración: 45 a 60 minutos. Modalidad presencial o virtual por Google Meet.</p><p>La reserva queda pendiente de mi aprobación. Coordina el pago y envíame el comprobante.</p><a href="/pagos" target="_blank" rel="noreferrer">Ver opciones de pago</a></div>
           <PrivacyHint documents />
           <button type="submit" disabled={saving} className="btn-primary" style={{marginTop: '1.5rem'}}>{saving ? 'Registrando reserva…' : 'Confirmar reserva'}</button>
         </form>}
         {step === 3 && <div aria-live="polite">
           <CheckCircle size={52} color="var(--color-primary)" /><h1 style={{fontFamily: 'var(--font-serif)'}}>Reserva registrada</h1>
-          <p>Tu solicitud para el {format(selectedDate, "d 'de' MMMM", {locale: es})} a las {selectedTime} (Bolivia) está pendiente de aprobación del despacho.</p>
+          <p>Tu solicitud para el {format(selectedDate, "d 'de' MMMM", {locale: es})} a las {selectedTime} (Bolivia) está pendiente de mi aprobación.</p>
           <p>Referencia: <strong>{reservation?.appointment_id}</strong></p>
           {saving && <p role="status">Subiendo documentos… Mantén esta página abierta.</p>}
           {files.length > 0 && <p>{uploaded.length} de {files.length} documentos subidos.</p>}
           {uploadError && <div role="alert" className="form-error">{uploadError}<br /><button type="button" className="btn-secondary" disabled={saving} onClick={retryUpload}>Reintentar documentos</button></div>}
-          <p>Coordina el pago y la aprobación de tu cita con el despacho. Las consultas virtuales se realizan por Google Meet.</p>
+          <p>Coordina conmigo el pago y la aprobación de tu cita. Realizo las consultas virtuales por Google Meet.</p>
           <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap'}}><a className="btn-primary" href="/pagos">Ver opciones de pago</a><a className="btn-secondary" href="https://wa.me/59169512921">Contactar por WhatsApp</a></div>
         </div>}
       </div>

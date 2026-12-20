@@ -14,7 +14,7 @@ import chat_control
 
 sessions=db.Table(os.getenv('SESSIONS_TABLE','ChatSessions'))
 leads=db.Table(os.getenv('LEADS_TABLE','ChatLeads'))
-CONTACT='Puedes agendar en [Citas](/booking) o escribir a [WhatsApp del despacho](https://wa.me/59169512921).'
+CONTACT='Puedes agendar en [Citas](/booking) o escribir a [mi WhatsApp](https://wa.me/59169512921).'
 MAX_TURNS=6
 MAX_CALLS=3
 SYSTEM_PROMPT='''Eres el asistente de recepción del despacho de la Abg. Jhoselyn Gonzales.

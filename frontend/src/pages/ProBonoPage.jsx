@@ -1,7 +1,6 @@
 import SiteHeader from '../components/SiteHeader';
 import React, { useState, useRef } from 'react';
-import PrivacyHint from '../components/PrivacyHint';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Heart, FileText, } from 'lucide-react';
 
 export default function ProBonoPage() {
@@ -87,19 +86,20 @@ export default function ProBonoPage() {
               <div style={{ fontSize: '4rem', marginBottom: '1.5rem' }}>🙏</div>
               <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '2rem', color: 'var(--color-primary-dark)', marginBottom: '1rem' }}>Solicitud Recibida</h3>
               <p style={{ color: '#64748b', lineHeight: 1.7, maxWidth: '480px', margin: '0 auto 2rem' }}>
-                Tu solicitud fue guardada para revisión. La aceptación del caso y el plazo de respuesta se coordinan con el despacho; si necesitas seguimiento, contacta por WhatsApp.
+                Tu solicitud fue guardada para revisión. Coordinaré contigo la aceptación del caso y el plazo de respuesta; si necesitas seguimiento, escríbeme por WhatsApp.
               </p>
               <button onClick={() => navigate('/')} className="btn-primary">Volver al inicio</button>
             </div>
           ) : (
             <div style={{ backgroundColor: '#fff', borderRadius: '20px', padding: '2.5rem', border: '1px solid #f1f5f9', boxShadow: '0 2px 8px rgba(0,0,0,0.03)' }}>
-              <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.6rem', color: 'var(--color-primary-dark)', marginBottom: '0.5rem' }}>Solicitud de Asistencia Pro Bono</h2>
-              <p style={{ color: '#94a3b8', fontSize: '0.9rem', marginBottom: '2rem' }}>Comparte los antecedentes necesarios para la evaluación inicial. Consulta cómo tratamos tus datos antes de enviar.</p>
+              <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.6rem', color: 'var(--color-primary-dark)', marginBottom: '0.5rem' }}>Solicitud de asistencia jurídica gratuita</h2>
+              <p style={{ color: '#94a3b8', fontSize: '0.9rem', marginBottom: '2rem' }}>Comparte conmigo algunos datos sobre tu situación para que pueda realizar una evaluación inicial y determinar si puedo brindarte asistencia jurídica gratuita.</p>
               <form className="probono-form" onSubmit={handleSubmit} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem' }}>
+                <h3 className="form-heading">Datos de contacto</h3>
                 {[
-                  { label: 'Nombre Completo *', key: 'name', placeholder: 'Tu nombre completo', required: true },
+                  { label: 'Nombre completo *', key: 'name', placeholder: 'Tu nombre completo', required: true },
                   { label: 'Celular / WhatsApp *', key: 'phone', placeholder: '+591 XXXXXXXX', required: true },
-                  { label: 'Correo Electrónico', key: 'email', placeholder: 'tu@correo.com', required: false, type: 'email' },
+                  { label: 'Correo electrónico (opcional)', key: 'email', placeholder: 'tu@correo.com', required: false, type: 'email' },
                   { label: 'Ciudad / Municipio *', key: 'location', placeholder: 'Ej. Cochabamba', required: true },
                 ].map(f => (
                   <div key={f.key}>
@@ -109,43 +109,54 @@ export default function ProBonoPage() {
                       onBlur={e => e.target.style.borderColor = '#e2e8f0'} />
                   </div>
                 ))}
+                <h3 className="form-heading">Información del caso</h3>
                 <div style={{ gridColumn: '1 / -1' }}>
-                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: 'var(--color-primary-dark)', marginBottom: '0.4rem' }}>Tipo de Caso *</label>
+                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: 'var(--color-primary-dark)', marginBottom: '0.4rem' }}>¿Qué tipo de ayuda jurídica necesitas? *</label>
                   <select required value={form.case_type} onChange={e => setForm({ ...form, case_type: e.target.value })} style={{ width: '100%', padding: '0.8rem', borderRadius: '8px', border: '1.5px solid #e2e8f0', fontFamily: 'var(--font-sans)', fontSize: '0.95rem', backgroundColor: '#fff', outline: 'none', boxSizing: 'border-box' }}>
-                    <option value="">Selecciona el tipo de caso...</option>
-                    <option>Divorcio o Separación</option>
-                    <option>Asistencia Familiar (Pensión)</option>
-                    <option>Guarda y Custodia de menores</option>
-                    <option>Niñez y Adolescencia</option>
-                    <option>Herencia / Sucesión</option>
-                    <option>Derecho Civil</option>
+                    <option value="">Selecciona una opción...</option>
+                    <option>Divorcio o separación</option>
+                    <option>Asistencia familiar (pensión)</option>
+                    <option>Guarda y cuidado de hijas o hijos</option>
+                    <option>Derechos de niñas, niños y adolescentes</option>
+                    <option>Herencia o sucesión</option>
+                    <option>Asunto civil</option>
                     <option>Otro</option>
                   </select>
                 </div>
                 <div style={{ gridColumn: '1 / -1' }}>
-                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: 'var(--color-primary-dark)', marginBottom: '0.4rem' }}>Describe tu situación *</label>
-                  <textarea required value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} placeholder="Explica brevemente tu situación y por qué necesitas asistencia legal gratuita..." rows={5} style={{ width: '100%', padding: '0.8rem', borderRadius: '8px', border: '1.5px solid #e2e8f0', fontFamily: 'var(--font-sans)', fontSize: '0.95rem', resize: 'vertical', outline: 'none', boxSizing: 'border-box' }}
+                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: 'var(--color-primary-dark)', marginBottom: '0.4rem' }}>Cuéntame brevemente qué está sucediendo *</label>
+                  <textarea required value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} placeholder="Describe tu situación con tus propias palabras. No necesitas utilizar términos jurídicos. Evita incluir datos personales de terceras personas." rows={5} style={{ width: '100%', padding: '0.8rem', borderRadius: '8px', border: '1.5px solid #e2e8f0', fontFamily: 'var(--font-sans)', fontSize: '0.95rem', resize: 'vertical', outline: 'none', boxSizing: 'border-box' }}
                     onFocus={e => e.target.style.borderColor = 'var(--color-primary)'}
                     onBlur={e => e.target.style.borderColor = '#e2e8f0'} />
                 </div>
                 <div style={{ gridColumn: '1 / -1' }}>
-                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: 'var(--color-primary-dark)', marginBottom: '0.4rem' }}>Situación económica (opcional)</label>
-                  <input value={form.income} onChange={e => setForm({ ...form, income: e.target.value })} placeholder="Ej. desempleado/a, ingreso menor a X Bs/mes..." style={{ width: '100%', padding: '0.8rem', borderRadius: '8px', border: '1.5px solid #e2e8f0', fontFamily: 'var(--font-sans)', fontSize: '0.95rem', outline: 'none', boxSizing: 'border-box' }}
+                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: 'var(--color-primary-dark)', marginBottom: '0.4rem' }}>¿Cómo describirías tu situación económica? (Opcional)</label>
+                  <input maxLength={200} value={form.income} onChange={e => setForm({ ...form, income: e.target.value })} placeholder="Puedes compartir información que me ayude a comprender tu necesidad." style={{ width: '100%', padding: '0.8rem', borderRadius: '8px', border: '1.5px solid #e2e8f0', fontFamily: 'var(--font-sans)', fontSize: '0.95rem', outline: 'none', boxSizing: 'border-box' }}
                     onFocus={e => e.target.style.borderColor = 'var(--color-primary)'}
                     onBlur={e => e.target.style.borderColor = '#e2e8f0'} />
+                </div>
+                <div style={{ gridColumn: '1 / -1' }} className="probono-copy">
+                  <h3 className="form-heading">Enviar solicitud de evaluación</h3>
+                  <p>La información que compartas será utilizada para evaluar tu solicitud y, si corresponde, coordinar una posible atención.</p>
+                  <p>Por tu seguridad, incluye solamente los datos necesarios. No compartas números de documentos de identidad ni adjuntes documentos del caso en este formulario.</p>
+                  <p><Link to="/privacidad">Conoce cómo trato y protejo tus datos personales</Link>.</p>
+                  <p className="notice"><strong>Importante:</strong> Enviar este formulario no garantiza la aceptación de tu solicitud ni implica el inicio de una representación legal. Cada caso será evaluado individualmente, considerando las condiciones de la persona solicitante, las características del asunto y su viabilidad jurídica.</p>
                 </div>
                 <div style={{ gridColumn: '1 / -1' }}>
                   <button type="submit" disabled={sending} style={{ width: '100%', backgroundColor: 'var(--color-primary-dark)', color: '#fff', border: 'none', padding: '1rem', borderRadius: '10px', fontWeight: '700', fontSize: '1rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
-                    {sending ? 'Enviando solicitud...' : <><FileText size={18} /> Solicitar evaluación Pro Bono</>}
+                    {sending ? 'Enviando solicitud...' : <><FileText size={18} /> Enviar solicitud de evaluación</>}
                   </button>
                 </div>
               </form>
-              <PrivacyHint />
             </div>
           )}
           <div className="probono-copy" style={{marginTop: '2rem'}}>
-            <p>La presentación de una solicitud no genera un derecho automático a recibir patrocinio pro bono. Los casos serán evaluados individualmente y la decisión de aceptación estará sujeta a los criterios establecidos, a la disponibilidad de cupos y a la posibilidad de brindar una asistencia profesional responsable. La selección no estará basada en características personales que no guarden relación con la necesidad jurídica del caso.</p>
-            <p>El programa no sustituye los servicios de asistencia jurídica gratuita que correspondan a las instituciones públicas competentes. El programa es una iniciativa privada de responsabilidad social profesional, no un servicio público de defensa.</p>
+            <h2>Condiciones de la asistencia jurídica gratuita</h2>
+            <p>Enviar una solicitud no garantiza que el caso sea aceptado ni genera un derecho automático a recibir patrocinio gratuito.</p>
+            <p>Evalúo cada solicitud de manera individual, considerando la necesidad de asistencia jurídica, las características del caso, su viabilidad y mi disponibilidad profesional. La aceptación dependerá también de los cupos disponibles y de la posibilidad de brindar una atención responsable y adecuada.</p>
+            <p>La selección se basa en criterios relacionados con la necesidad jurídica y las condiciones de atención del caso, no en características personales ajenas a estos criterios.</p>
+            <p><strong>Alcance de esta iniciativa</strong></p>
+            <p>Esta asistencia es una iniciativa privada de responsabilidad social profesional. No constituye un servicio público de defensa ni reemplaza los servicios de asistencia jurídica gratuita que brindan las instituciones públicas competentes.</p>
           </div>
         </div>
       </main>

@@ -19,7 +19,7 @@ def rate_limit(origin):
         control.update_item(Key={'pk':key},UpdateExpression='SET expires_at = :expires ADD requests_count :one',ConditionExpression='attribute_not_exists(requests_count) OR requests_count < :limit',ExpressionAttributeValues={':expires':int(time.time())+7200,':one':1,':limit':20})
     except ClientError as exc:
         if exc.response['Error']['Code']=='ConditionalCheckFailedException':
-            raise ApiError(429,'CHAT_RATE_LIMIT','Límite de consultas alcanzado; contacta al despacho') from None
+            raise ApiError(429,'CHAT_RATE_LIMIT','Límite de consultas alcanzado; contáctame por WhatsApp') from None
         raise
 
 def reserve(input_text, max_output):

@@ -12,7 +12,7 @@ Verificado el 2026-10-14 con el perfil AWS Administrador, cuenta 295894327291, u
 
 ## Rutas y acceso
 
-Agenda sin feriados nacionales y página `/neurodivergencia`: [cambios del 18/12/2026](operations/content-update-2026-12.md); frontend publicado, API pendiente de Terraform.
+Agenda sin feriados nacionales y página `/neurodivergencia`: [cambios del 18/12/2026](operations/content-update-2026-12.md), publicados el 20/12/2026 (frontend y API).
 
 Públicas: GET /api/availability, /api/schedule, /api/blog, /api/blog/{slug}; POST /api/appointments, /api/probono y /api/chat. Privadas: /api/admin/* y aliases anteriores, con JWT y verificación Admins en servidor. Comprobación real: lectura pública 200 y endpoints privados sin token 401.
 

@@ -1,6 +1,6 @@
 # Actualización de contenidos — 18 de diciembre de 2026
 
-Aplicada y verificada en local (`check_local.py`, escritorio 1366 px y móvil 375 px). Frontend publicado con el push a `main` del 20 de diciembre de 2026; la API (Terraform) sigue sin desplegar.
+Aplicada y verificada en local (`check_local.py`, escritorio 1366 px y móvil 375 px). Frontend publicado con el push a `main` del 20 de diciembre de 2026 (Amplify job 29 SUCCEED, 44adf53); API desplegada con Terraform el mismo día.
 
 ## Cambios
 
@@ -18,9 +18,9 @@ Aplicada y verificada en local (`check_local.py`, escritorio 1366 px y móvil 37
 
 Fuentes: [DS 2750](https://www.lexivox.org/norms/BO-DS-N2750.html), [DS 5019](https://www.lexivox.org/norms/BO-DS-N5019.html) y [DS 5521 para 2026](https://intranet.mineria.gob.bo/wp-content/uploads/2026/01/DS-5521.pdf). No se encontró decreto de traslados para 2027: al publicarse, añadirlo a `DECREES` en ambos archivos. No incluye feriados departamentales (14 de septiembre en Cochabamba).
 
-## Despliegue pendiente
+## Despliegue de la API
 
-La validación en la API exige `terraform plan` revisado y `apply` (perfil `Administrador`); hasta entonces la API todavía acepta feriados.
+`terraform apply` del 20 de diciembre de 2026: 1 cambio (código de `jhoselyn_web_api`). Verificado: el 25/12 no ofrece horarios, el 23/12 sí, `/api/schedule` y `/api/blog` 200, `/api/admin/*` 401 sin token. Código anterior en `.local-backups/jhoselyn_web_api-pre-20261220.zip` (local).
 
 ## Fotos de la sección nueva
 

@@ -32,4 +32,4 @@ El detalle de implementación, validación y pendientes del release está en [pu
 
 ## Contenidos del sitio · 2026-12-18
 
-Frontend publicado; pendientes Terraform de la API, nombre del programa pro bono y decreto de feriados 2027. [Detalle](operations/content-update-2026-12.md).
+Frontend y API publicados; pendientes: nombre del programa pro bono y decreto de feriados 2027. [Detalle](operations/content-update-2026-12.md).

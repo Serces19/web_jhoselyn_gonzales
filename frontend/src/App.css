@@ -348,3 +348,5 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .norm-levels h3 { font-family: var(--font-serif); color: var(--color-primary-dark); margin-bottom: .6rem; }
 .norm-levels ul { padding-left: 1.2rem; }
 .photo-note { font-size: .8rem; margin-bottom: 0; }
+
+.blog-content img { display: block; max-width: 100%; height: auto; margin: 0 auto 2rem; border-radius: 16px; }

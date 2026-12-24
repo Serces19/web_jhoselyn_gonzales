@@ -12,7 +12,7 @@ export default function BlogPage() {
 
   useEffect(() => {
     readCollection(`${import.meta.env.VITE_API_ENDPOINT}/api/blog`, 'posts')
-      .then(data => setPosts(data))
+      .then(data => setPosts([...data].sort((a, b) => b.created_at.localeCompare(a.created_at))))
       .catch(err => setError(err.message))
       .finally(() => setLoading(false));
   }, []);
@@ -64,7 +64,7 @@ export default function BlogPage() {
                   onClick={() => navigate(`/blog/${post.slug}`)}
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: i === 0 ? '1fr' : '1fr 1fr',
+                    gridTemplateColumns: i === 0 || !post.image_url ? '1fr' : '1fr 1fr',
                     gap: '2rem',
                     backgroundColor: '#fff',
                     borderRadius: '16px',

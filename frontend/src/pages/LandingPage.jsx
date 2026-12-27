@@ -286,7 +286,7 @@ export default function LandingPage() {
             <p>Me desempeño como <strong>docente universitaria en áreas sociales y jurídicas, en pregrado y posgrado</strong>, y como <strong>tutora de trabajos académicos y trabajos finales de grado y posgrado</strong>.</p>
             <p>Integro rigor académico, educación inclusiva y Diseño Universal para el Aprendizaje (DUA) con una práctica profesional crítica, ética y responsable.</p>
           </div>
-          <img src="/docencia.jpg" alt="Jhoselyn Gonzales en docencia universitaria" loading="lazy" />
+          <img src="/docencia-aula.webp" alt="Abg. Jhoselyn Gonzales junto a sus estudiantes en el aula" loading="lazy" />
         </div>
       </section>
 

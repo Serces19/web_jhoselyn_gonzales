@@ -11,7 +11,7 @@ const SECTIONS_NAV = [
   { id: 'organizaciones', label: 'Organizaciones' },
 ];
 
-function PhotoFigure({ src, alt, caption, contain = false, onOpen }) {
+function PhotoFigure({ src, alt, caption, contain = false, objectPosition, onOpen }) {
   return (
     <figure className={`trayectoria-figure ${contain ? 'is-contain' : ''}`}>
       <button
@@ -20,7 +20,7 @@ function PhotoFigure({ src, alt, caption, contain = false, onOpen }) {
         onClick={() => onOpen({ src, alt, caption })}
         aria-label={`Ampliar imagen: ${caption}`}
       >
-        <img src={src} alt={alt} loading="lazy" />
+        <img src={src} alt={alt} loading="lazy" style={objectPosition ? { objectPosition } : undefined} />
         <span className="trayectoria-zoom-badge" aria-hidden="true">
           <ZoomIn size={16} />
         </span>
@@ -91,6 +91,7 @@ export default function TrayectoriaPage() {
               src="/trayectoria/umss-virtual.webp"
               alt="Sesión de docencia virtual en Google Meet con estudiantes de la UMSS"
               caption="Docencia en modalidad virtual integrando herramientas digitales y participación activa."
+              objectPosition="right bottom"
               onOpen={setLightbox}
             />
           </div>

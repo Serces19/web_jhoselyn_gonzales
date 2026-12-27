@@ -13,6 +13,7 @@ import PagosPage from './pages/PagosPage';
 import ChatPage from './pages/ChatPage';
 import PrivacyPage from './pages/PrivacyPage';
 import NeurodiversityPage from './pages/NeurodiversityPage';
+import TrayectoriaPage from './pages/TrayectoriaPage';
 import './App.css';
 const DespachoPage = lazy(() => import('./pages/DespachoPage'));
 
@@ -22,6 +23,7 @@ function App() {
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/sobre-mi" element={<AboutPage />} />
+        <Route path="/trayectoria" element={<TrayectoriaPage />} />
         <Route path="/booking" element={<BookingApp />} />
         <Route path="/admin/*" element={<AdminDashboard />} />
         <Route path="/admin/despacho" element={<Suspense fallback={<p>Cargando despacho…</p>}><DespachoPage/></Suspense>} />
